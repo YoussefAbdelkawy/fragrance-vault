@@ -34,7 +34,7 @@ jobs:
           fi
 
       - name: Build and test
-        run: ./gradlew assembleDebug testDebugUnitTest lintDebug -Proborazzi.test.record=true --stacktrace
+        run: ./gradlew assembleDebug assembleRelease testDebugUnitTest lintDebug -Proborazzi.test.record=true --stacktrace
 
       - uses: actions/upload-artifact@v5
         if: always()
