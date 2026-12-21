@@ -19,4 +19,5 @@ import kotlinx.serialization.Serializable
 @Serializable data class CompareRoute(val leftId: String, val rightId: String)
 @Serializable data class SubmitRoute(val target: String, val prefill: String)
 @Serializable data object AdminRoute
+@Serializable data object WearLogRoute
 @Serializable data class ReviewRoute(val docId: String)

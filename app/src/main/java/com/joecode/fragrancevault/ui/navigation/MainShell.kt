@@ -36,6 +36,9 @@ import com.joecode.fragrancevault.ui.add.AddScreen
 import com.joecode.fragrancevault.ui.add.AddViewModel
 import com.joecode.fragrancevault.ui.appViewModel
 import com.joecode.fragrancevault.ui.collection.AddTarget
+import com.joecode.fragrancevault.ui.home.HomeScreen
+import com.joecode.fragrancevault.ui.home.HomeViewModel
+import com.joecode.fragrancevault.ui.home.WearLogScreen
 import com.joecode.fragrancevault.ui.collection.CollectionScreen
 import com.joecode.fragrancevault.ui.collection.CollectionViewModel
 import com.joecode.fragrancevault.ui.detail.DetailScreen
@@ -106,10 +109,21 @@ fun MainShell(user: AppUser) {
     ) { padding ->
         NavHost(
             navController = nav,
-            startDestination = CollectionTab,
+            startDestination = HomeTab,
             modifier = Modifier.padding(padding),
         ) {
-            composable<HomeTab> { ComingSoonScreen("Home") }
+            composable<HomeTab> {
+                val vm = appViewModel(key = "home-${user.uid}") {
+                    HomeViewModel(user.uid, it.libraryRepository, it.wearRepository)
+                }
+                HomeScreen(
+                    user = user,
+                    viewModel = vm,
+                    onOpenSaved = { nav.navigate(DetailRoute(DetailSource.Shelf.name, it.docId)) },
+                    onOpenWearLog = { nav.navigate(WearLogRoute) },
+                    onAddToShelf = { nav.navigate(AddRoute(AddTarget.Shelf.name)) },
+                )
+            }
             composable<SearchTab> {
                 val vm = appViewModel(key = "search-${user.uid}") {
                     SearchViewModel(user.uid, it.catalogRepository, it.libraryRepository)
@@ -135,6 +149,13 @@ fun MainShell(user: AppUser) {
             }
             composable<CommunityTab> { ComingSoonScreen("Community") }
             composable<ProfileTab> { ProfileScreen(user = user, onOpenAdmin = { nav.navigate(AdminRoute) }) }
+
+            composable<WearLogRoute> {
+                val vm = appViewModel(key = "wearlog-${user.uid}") {
+                    HomeViewModel(user.uid, it.libraryRepository, it.wearRepository)
+                }
+                WearLogScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
 
             composable<DetailRoute> { entry ->
                 val route = entry.toRoute<DetailRoute>()
