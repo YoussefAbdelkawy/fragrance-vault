@@ -1,6 +1,7 @@
 package com.joecode.fragrancevault.data
 
 import android.util.Log
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
@@ -10,6 +11,7 @@ import com.google.firebase.firestore.SetOptions
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.tasks.await
 
 data class AppUser(
@@ -25,11 +27,13 @@ class AuthRepository(
 ) {
     val currentUser: AppUser? get() = auth.currentUser?.toAppUser()
 
+    // The ID token listener also fires when a guest links an email account,
+    // which the auth state listener does not, so isGuest stays accurate.
     val userFlow: Flow<AppUser?> = callbackFlow {
-        val listener = FirebaseAuth.AuthStateListener { trySend(it.currentUser?.toAppUser()) }
-        auth.addAuthStateListener(listener)
-        awaitClose { auth.removeAuthStateListener(listener) }
-    }
+        val listener = FirebaseAuth.IdTokenListener { trySend(it.currentUser?.toAppUser()) }
+        auth.addIdTokenListener(listener)
+        awaitClose { auth.removeIdTokenListener(listener) }
+    }.distinctUntilChanged()
 
     suspend fun signInWithGoogle(idToken: String) {
         val credential = GoogleAuthProvider.getCredential(idToken, null)
@@ -49,6 +53,19 @@ class AuthRepository(
 
     suspend fun signInAsGuest() {
         auth.signInAnonymously().await()
+    }
+
+    /**
+     * Turns a guest into a full email account without changing the uid, so
+     * everything saved as a guest stays in place.
+     */
+    suspend fun linkGuestWithEmail(email: String, password: String) {
+        val user = auth.currentUser ?: error("Not signed in")
+        val linked = user.linkWithCredential(EmailAuthProvider.getCredential(email, password)).await().user
+        linked?.let {
+            it.getIdToken(true).await()
+            saveProfile(it)
+        }
     }
 
     suspend fun sendPasswordReset(email: String) {

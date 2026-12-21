@@ -58,6 +58,7 @@ import com.joecode.fragrancevault.ui.search.SearchViewModel
 import androidx.compose.ui.platform.LocalContext
 import com.joecode.fragrancevault.FragranceVaultApp
 import com.joecode.fragrancevault.ui.profile.ProfileScreen
+import com.joecode.fragrancevault.ui.profile.ProfileViewModel
 import kotlin.reflect.KClass
 
 private data class Tab(
@@ -148,7 +149,12 @@ fun MainShell(user: AppUser) {
                 )
             }
             composable<CommunityTab> { ComingSoonScreen("Community") }
-            composable<ProfileTab> { ProfileScreen(user = user, onOpenAdmin = { nav.navigate(AdminRoute) }) }
+            composable<ProfileTab> {
+                val vm = appViewModel(key = "profile-${user.uid}-${user.isGuest}") {
+                    ProfileViewModel(user, it.authRepository, it.libraryRepository, it.wearRepository, it.moderationRepository)
+                }
+                ProfileScreen(user = user, viewModel = vm, onOpenAdmin = { nav.navigate(AdminRoute) })
+            }
 
             composable<WearLogRoute> {
                 val vm = appViewModel(key = "wearlog-${user.uid}") {
