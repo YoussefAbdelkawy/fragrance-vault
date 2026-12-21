@@ -26,6 +26,9 @@ import com.joecode.fragrancevault.ui.collection.ShelfTab
 import com.joecode.fragrancevault.ui.collection.StatsTab
 import com.joecode.fragrancevault.ui.collection.WishlistTab
 import com.joecode.fragrancevault.ui.components.loadWorldMap
+import com.joecode.fragrancevault.ui.detail.DetailContent
+import com.joecode.fragrancevault.ui.detail.DetailSource
+import com.joecode.fragrancevault.ui.detail.DetailState
 import com.joecode.fragrancevault.ui.home.HomeContent
 import com.joecode.fragrancevault.ui.home.HomeState
 import com.joecode.fragrancevault.ui.profile.ProfileContent
@@ -108,6 +111,28 @@ class ScreenshotTest {
         loadWorldMap(RuntimeEnvironment.getApplication())
         shot("profile_guest") {
             ProfileContent(user = guest, state = ProfileState(loading = false, badges = computeBadges(emptyList(), emptyList())), isAdmin = false, onCreateAccount = {}, onOpenAdmin = {}, onSignOut = {})
+        }
+    }
+
+    @Test
+    fun detail() {
+        loadWorldMap(RuntimeEnvironment.getApplication())
+        shot("detail") {
+            DetailContent(
+                state = DetailState.Ready(fragrance = catalogue[2], saved = null, onShelf = false, onWishlist = false),
+                source = DetailSource.Catalogue, onAddShelf = {}, onAddWishlist = {}, onRemove = {},
+            )
+        }
+    }
+
+    @Test
+    fun detailOnShelf() {
+        loadWorldMap(RuntimeEnvironment.getApplication())
+        shot("detail_on_shelf") {
+            DetailContent(
+                state = DetailState.Ready(fragrance = catalogue[0], saved = shelf[0], onShelf = true, onWishlist = false),
+                source = DetailSource.Shelf, onAddShelf = {}, onAddWishlist = {}, onRemove = {},
+            )
         }
     }
 

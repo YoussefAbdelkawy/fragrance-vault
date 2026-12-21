@@ -84,20 +84,14 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
                 Modifier.padding(padding),
             )
             is DetailState.Ready -> {
-                Column(
-                    Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(24.dp),
-                ) {
-                    Header(s.fragrance)
-                    Actions(
-                        state = s,
-                        source = source,
-                        onAddShelf = { sheet = "shelf" },
-                        onAddWishlist = { sheet = "wishlist" },
-                        onRemove = { confirmRemove = true },
-                    )
-                    Body(s.fragrance)
-                }
+                DetailContent(
+                    state = s,
+                    source = source,
+                    onAddShelf = { sheet = "shelf" },
+                    onAddWishlist = { sheet = "wishlist" },
+                    onRemove = { confirmRemove = true },
+                    modifier = Modifier.padding(padding),
+                )
                 when (sheet) {
                     "shelf" -> AddToShelfSheet(s.fragrance, onDismiss = { sheet = null }) {
                         viewModel.addToShelf(it); sheet = null
@@ -113,7 +107,7 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
                         title = { Text("Remove from your $where?") },
                         confirmButton = {
                             TextButton(onClick = { confirmRemove = false; viewModel.removeSaved() }) {
-                                Text("Remove", color = MaterialTheme.colorScheme.error)
+                                Text("Remove from $where", color = MaterialTheme.colorScheme.error)
                             }
                         },
                         dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Keep it") } },
@@ -121,6 +115,26 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
                 }
             }
         }
+    }
+}
+
+/** Stateless detail layout, separated from the ViewModel so screenshot tests can render it. */
+@Composable
+fun DetailContent(
+    state: DetailState.Ready,
+    source: DetailSource,
+    onAddShelf: () -> Unit,
+    onAddWishlist: () -> Unit,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        Header(state.fragrance)
+        Actions(state = state, source = source, onAddShelf = onAddShelf, onAddWishlist = onAddWishlist, onRemove = onRemove)
+        Body(state.fragrance)
     }
 }
 
