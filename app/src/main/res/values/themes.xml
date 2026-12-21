@@ -1,9 +1,11 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.FragranceVault" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Theme.FragranceVault" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vault_background</item>
     </style>
 
-    <style name="Theme.FragranceVault" parent="Base.Theme.FragranceVault" />
+    <style name="Theme.FragranceVault.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/vault_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_bottle</item>
+        <item name="postSplashScreenTheme">@style/Theme.FragranceVault</item>
+    </style>
 </resources>
