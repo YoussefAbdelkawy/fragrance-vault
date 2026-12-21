@@ -1,5 +1,6 @@
 package com.joecode.fragrancevault.ui.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -56,6 +57,8 @@ fun MainShell(user: AppUser) {
     val destination = backStack?.destination
 
     Scaffold(
+        // Each screen handles its own status bar inset; this padding is only the bottom bar.
+        contentWindowInsets = WindowInsets(0),
         bottomBar = {
             NavigationBar {
                 tabs.forEach { tab ->
