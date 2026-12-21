@@ -63,14 +63,14 @@ fun LoginScreen(viewModel: AuthViewModel, onEmailSignIn: () -> Unit) {
                 }
             },
             enabled = !viewModel.busy,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
+            modifier = Modifier.fillMaxWidth().height(56.dp),
         ) { Text("Continue with Google") }
 
         Spacer(Modifier.height(12.dp))
         OutlinedButton(
             onClick = onEmailSignIn,
             enabled = !viewModel.busy,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
+            modifier = Modifier.fillMaxWidth().height(56.dp),
         ) { Text("Continue with email") }
 
         Spacer(Modifier.height(12.dp))

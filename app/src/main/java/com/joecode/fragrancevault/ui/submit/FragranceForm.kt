@@ -143,7 +143,7 @@ private fun Field(
 
 @Composable
 private fun Choice(label: String, options: List<String>, selected: String?, onSelect: (String) -> Unit, error: String?) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label, style = MaterialTheme.typography.labelLarge)
         ChoiceChipRow(options.map { it to it }, selected ?: "", onSelect, Modifier.padding(start = 0.dp))
         error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }

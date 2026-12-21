@@ -69,8 +69,8 @@ fun AddToWishlistSheet(
 @Composable
 private fun SheetBody(title: String, content: @Composable () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(title, style = MaterialTheme.typography.titleLarge)
         content()

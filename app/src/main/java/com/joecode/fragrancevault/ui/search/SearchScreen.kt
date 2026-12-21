@@ -71,7 +71,7 @@ fun SearchScreen(
 
     Box(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.fillMaxSize()) {
-            Text("Search", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 20.dp, top = 20.dp))
+            Text("Search", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(start = 16.dp, top = 24.dp))
             Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = state.query,
@@ -97,7 +97,7 @@ fun SearchScreen(
                     "${state.results.size} of ${state.total} fragrances" + if (state.compare.isEmpty()) "  ·  Long-press two to compare" else "",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 20.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
             when {
@@ -162,7 +162,7 @@ private fun SearchRow(
             .fillMaxWidth()
             .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.background)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick, onLongClickLabel = if (selected) "Remove from compare" else "Add to compare")
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -190,12 +190,12 @@ private fun FilterSheet(initial: Filters, onDismiss: () -> Unit, onApply: (Filte
     var f by remember { mutableStateOf(initial) }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Filters", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 20.dp))
+            Text("Filters", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
             FilterGroup("Gender") { ChoiceChipRow(GenderFilter.entries.map { it to it.label }, f.gender, { f = f.copy(gender = it) }) }
             FilterGroup("Season") { ChoiceChipRow(SeasonFilter.entries.map { it to it.label }, f.season, { f = f.copy(season = it) }) }
             FilterGroup("Longevity") { ChoiceChipRow(LongevityFilter.entries.map { it to it.label }, f.longevity, { f = f.copy(longevity = it) }) }
             FilterGroup("Sillage") { ChoiceChipRow(SillageFilter.entries.map { it to it.label }, f.sillage, { f = f.copy(sillage = it) }) }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
                 TextButton(onClick = { f = Filters() }) { Text("Reset") }
                 Button(onClick = { onApply(f) }) { Text("Show results") }
             }
@@ -205,8 +205,8 @@ private fun FilterSheet(initial: Filters, onDismiss: () -> Unit, onApply: (Filte
 
 @Composable
 private fun FilterGroup(label: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 20.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 16.dp))
         content()
     }
 }

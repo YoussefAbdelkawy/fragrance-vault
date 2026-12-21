@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
@@ -70,31 +69,66 @@ fun HomeScreen(
     var picking by remember { mutableStateOf(false) }
     LaunchedEffect(viewModel) { viewModel.messages.collect { snackbar.showSnackbar(it) } }
 
+    HomeContent(
+        user = user,
+        state = state,
+        snackbar = snackbar,
+        onPick = { picking = true },
+        onWearSuggestion = { state.suggestion?.let(viewModel::logWear) },
+        onCompliment = viewModel::addCompliment,
+        onOpenSaved = onOpenSaved,
+        onOpenWearLog = onOpenWearLog,
+        onAddToShelf = onAddToShelf,
+    )
+
+    if (picking) {
+        WearPickerSheet(
+            shelf = state.shelf,
+            onDismiss = { picking = false },
+            onPick = { viewModel.logWear(it); picking = false },
+        )
+    }
+}
+
+/** Stateless Home layout, separated from the ViewModel so screenshot tests can render it. */
+@Composable
+fun HomeContent(
+    user: AppUser,
+    state: HomeState,
+    onPick: () -> Unit,
+    onWearSuggestion: () -> Unit,
+    onCompliment: (Wear) -> Unit,
+    onOpenSaved: (SavedFragrance) -> Unit,
+    onOpenWearLog: () -> Unit,
+    onAddToShelf: () -> Unit,
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    now: LocalTime = LocalTime.now(),
+) {
     Box(Modifier.fillMaxSize().statusBarsPadding()) {
         if (state.loading) {
             LoadingState()
         } else {
-            LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                item { Greeting(user) }
+            LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                item { Greeting(user, now) }
                 item {
                     TodayCard(
                         state = state,
-                        onPick = { picking = true },
-                        onWearSuggestion = { state.suggestion?.let(viewModel::logWear) },
-                        onCompliment = viewModel::addCompliment,
+                        onPick = onPick,
+                        onWearSuggestion = onWearSuggestion,
+                        onCompliment = onCompliment,
                         onAddToShelf = onAddToShelf,
                     )
                 }
                 state.summary?.takeIf { it.total > 0 }?.let { s ->
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            MiniStat("${s.streakDays}", if (s.streakDays == 1) "day streak" else "days streak", Modifier.weight(1f))
+                            MiniStat("${s.streakDays}", "day streak", Modifier.weight(1f))
                             MiniStat("${s.total}", if (s.total == 1) "wear logged" else "wears logged", Modifier.weight(1f))
                             MiniStat("${s.compliments}", if (s.compliments == 1) "compliment" else "compliments", Modifier.weight(1f))
                         }
                     }
                     item {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             s.mostWorn?.let { (name, n) -> Text("Most worn: $name, $n ${if (n == 1) "time" else "times"}", style = MaterialTheme.typography.bodyMedium) }
                             s.mostComplimented?.let { (name, n) -> Text("Most complimented: $name, $n ${if (n == 1) "compliment" else "compliments"}", style = MaterialTheme.typography.bodyMedium) }
                         }
@@ -127,18 +161,11 @@ fun HomeScreen(
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(16.dp))
     }
 
-    if (picking) {
-        WearPickerSheet(
-            shelf = state.shelf,
-            onDismiss = { picking = false },
-            onPick = { viewModel.logWear(it); picking = false },
-        )
-    }
 }
 
 @Composable
-private fun Greeting(user: AppUser) {
-    val hour = LocalTime.now().hour
+private fun Greeting(user: AppUser, now: LocalTime) {
+    val hour = now.hour
     val part = when (hour) {
         in 5..11 -> "Good morning"
         in 12..17 -> "Good afternoon"
@@ -158,7 +185,7 @@ private fun TodayCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -253,7 +280,7 @@ private fun WearPickerSheet(shelf: List<SavedFragrance>, onDismiss: () -> Unit, 
             LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
                 items(shelf.filter { it.fragrance.matches(query) }, key = { it.docId }) { item ->
                     Row(
-                        Modifier.fillMaxWidth().clickable { onPick(item) }.padding(vertical = 10.dp),
+                        Modifier.fillMaxWidth().clickable { onPick(item) }.padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {

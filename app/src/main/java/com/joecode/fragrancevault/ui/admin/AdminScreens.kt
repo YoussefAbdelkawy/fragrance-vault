@@ -105,12 +105,12 @@ private fun PendingTab(pending: List<PendingSubmission>?, onReview: (PendingSubm
                     "${pending.size} waiting for review",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
             items(pending, key = { it.docId }) { s ->
                 Row(
-                    Modifier.fillMaxWidth().clickable { onReview(s) }.padding(horizontal = 20.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().clickable { onReview(s) }.padding(horizontal = 16.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -134,7 +134,7 @@ private fun PendingTab(pending: List<PendingSubmission>?, onReview: (PendingSubm
 private fun AdminsTab(viewModel: AdminViewModel) {
     var email by rememberSaveable { mutableStateOf("") }
     var revoking by remember { mutableStateOf<AdminEntry?>(null) }
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("Grant admin access", style = MaterialTheme.typography.titleMedium)
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -194,7 +194,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onDone: (String) -> Unit, onBack: (
             viewModel.missing -> MessageState("Submission not found", "Another admin may have reviewed it already.", Modifier.padding(padding))
             form == null -> LoadingState(Modifier.padding(padding))
             else -> Column(
-                Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+                Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Text("Check and correct the details before publishing.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

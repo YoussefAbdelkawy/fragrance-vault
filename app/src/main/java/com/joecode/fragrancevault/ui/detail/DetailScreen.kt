@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -85,20 +84,14 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
                 Modifier.padding(padding),
             )
             is DetailState.Ready -> {
-                Column(
-                    Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
-                ) {
-                    Header(s.fragrance)
-                    Actions(
-                        state = s,
-                        source = source,
-                        onAddShelf = { sheet = "shelf" },
-                        onAddWishlist = { sheet = "wishlist" },
-                        onRemove = { confirmRemove = true },
-                    )
-                    Body(s.fragrance)
-                }
+                DetailContent(
+                    state = s,
+                    source = source,
+                    onAddShelf = { sheet = "shelf" },
+                    onAddWishlist = { sheet = "wishlist" },
+                    onRemove = { confirmRemove = true },
+                    modifier = Modifier.padding(padding),
+                )
                 when (sheet) {
                     "shelf" -> AddToShelfSheet(s.fragrance, onDismiss = { sheet = null }) {
                         viewModel.addToShelf(it); sheet = null
@@ -114,7 +107,7 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
                         title = { Text("Remove from your $where?") },
                         confirmButton = {
                             TextButton(onClick = { confirmRemove = false; viewModel.removeSaved() }) {
-                                Text("Remove", color = MaterialTheme.colorScheme.error)
+                                Text("Remove from $where", color = MaterialTheme.colorScheme.error)
                             }
                         },
                         dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Keep it") } },
@@ -125,11 +118,31 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
     }
 }
 
+/** Stateless detail layout, separated from the ViewModel so screenshot tests can render it. */
+@Composable
+fun DetailContent(
+    state: DetailState.Ready,
+    source: DetailSource,
+    onAddShelf: () -> Unit,
+    onAddWishlist: () -> Unit,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        Header(state.fragrance)
+        Actions(state = state, source = source, onAddShelf = onAddShelf, onAddWishlist = onAddWishlist, onRemove = onRemove)
+        Body(state.fragrance)
+    }
+}
+
 @Composable
 private fun Header(f: Fragrance) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FragranceImage(f.imageUrl, Modifier.fillMaxWidth().height(260.dp), contentDescription = f.name)
-        Text(f.brand.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+        Text(f.brand.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(f.name, style = MaterialTheme.typography.headlineMedium)
         val facts = listOfNotNull(f.oilType, f.gender?.capitalized(), f.year, f.price?.let(::formatPrice))
         if (facts.isNotEmpty()) {
@@ -199,7 +212,7 @@ private fun Body(f: Fragrance) {
                 val score = seasons[season] ?: 0.0
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(season, Modifier.weight(0.3f), style = MaterialTheme.typography.bodyMedium)
-                    Row(Modifier.weight(0.7f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                    Row(Modifier.weight(0.7f).height(8.dp).clip(MaterialTheme.shapes.extraSmall).background(MaterialTheme.colorScheme.surfaceVariant)) {
                         val fraction = (score / max).toFloat().coerceIn(0f, 1f)
                         if (fraction > 0f) {
                             Row(Modifier.fillMaxWidth(fraction).height(8.dp).background(MaterialTheme.colorScheme.primary)) {}
@@ -223,7 +236,7 @@ private fun Body(f: Fragrance) {
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionLabel(title)
         content()
     }

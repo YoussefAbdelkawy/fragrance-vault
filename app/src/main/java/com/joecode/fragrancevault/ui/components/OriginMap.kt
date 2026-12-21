@@ -34,11 +34,11 @@ import org.json.JSONObject
  * country in the dataset plus common alternative spellings.
  */
 
-private class WorldMap(val width: Float, val height: Float, val countries: Map<String, Path>)
+internal class WorldMap(val width: Float, val height: Float, val countries: Map<String, Path>)
 
 private var cachedMap: WorldMap? = null
 
-private fun loadWorldMap(context: Context): WorldMap {
+internal fun loadWorldMap(context: Context): WorldMap {
     cachedMap?.let { return it }
     val json = JSONObject(context.assets.open("world_map.json").bufferedReader().use { it.readText() })
     val list = json.getJSONArray("countries")

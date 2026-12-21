@@ -1,5 +1,6 @@
 package com.joecode.fragrancevault.ui.submit
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -103,7 +104,7 @@ fun SubmitScreen(viewModel: SubmitViewModel, onDone: (message: String) -> Unit, 
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(
-            Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+            Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
@@ -119,8 +120,8 @@ fun SubmitScreen(viewModel: SubmitViewModel, onDone: (message: String) -> Unit, 
             if (viewModel.form.showErrors && viewModel.form.errors().isNotEmpty()) {
                 Text("Fix the highlighted fields to submit.", color = MaterialTheme.colorScheme.error)
             }
-            Button(onClick = viewModel::submit, enabled = !viewModel.busy, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                if (viewModel.busy) CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.height(20.dp))
+            Button(onClick = viewModel::submit, enabled = !viewModel.busy, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+                if (viewModel.busy) CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 else Text("Submit for review")
             }
         }

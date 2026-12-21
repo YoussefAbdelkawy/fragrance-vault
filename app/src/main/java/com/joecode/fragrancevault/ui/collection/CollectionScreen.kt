@@ -53,7 +53,7 @@ fun CollectionScreen(
             Text(
                 "My Collection",
                 style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(start = 20.dp, top = 20.dp, bottom = 8.dp),
+                modifier = Modifier.padding(start = 16.dp, top = 24.dp, bottom = 8.dp),
             )
             SecondaryTabRow(selectedTabIndex = pager.currentPage) {
                 pages.forEachIndexed { index, title ->

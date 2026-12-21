@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -51,98 +50,20 @@ import com.joecode.fragrancevault.ui.components.SectionLabel
 import com.joecode.fragrancevault.ui.util.capitalized
 import com.joecode.fragrancevault.ui.util.formatPrice
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfileScreen(user: AppUser, viewModel: ProfileViewModel, onOpenAdmin: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showLink by rememberSaveable { mutableStateOf(false) }
     var confirmGuestSignOut by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Header(user)
-
-        if (user.isGuest) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("You're using a guest account", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "Your shelf, wishlist and wear log are saved to this guest account only. If you sign out or reinstall, they're gone. Create an account to keep them.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Button(onClick = { showLink = true }) { Text("Create account") }
-                }
-            }
-        }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Stat(state.bottles.toString(), if (state.bottles == 1) "bottle" else "bottles", Modifier.weight(1f))
-            Stat(formatPrice(state.collectionValue), "est. value", Modifier.weight(1f))
-            Stat(state.wears.toString(), if (state.wears == 1) "wear" else "wears", Modifier.weight(1f))
-        }
-
-        SectionLabel("Scent passport")
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val count = state.countries.size
-                Text(
-                    when (count) {
-                        0 -> "Countries of origin from your shelf show up here."
-                        1 -> "Your shelf comes from 1 country."
-                        else -> "Your shelf comes from $count countries."
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                CountriesMap(
-                    countries = state.countries.map { it.first },
-                    description = "World map highlighting $count countries of origin",
-                )
-                if (count > 0) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        state.countries.forEach { (country, n) ->
-                            Text(
-                                "${country.split(" ").joinToString(" ") { it.capitalized() }}  $n",
-                                style = MaterialTheme.typography.labelMedium,
-                                modifier = Modifier
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        val earned = state.badges.count { it.earned }
-        SectionLabel("Badges  ·  $earned of ${state.badges.size}")
-        state.badges.sortedByDescending { it.earned }.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                pair.forEach { BadgeCard(it, Modifier.weight(1f)) }
-                if (pair.size == 1) Box(Modifier.weight(1f))
-            }
-        }
-
-        if (viewModel.isAdmin) {
-            Button(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth()) { Text("Open admin tools") }
-        }
-        OutlinedButton(
-            onClick = { if (user.isGuest) confirmGuestSignOut = true else viewModel.signOut() },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text("Sign out") }
-    }
+    ProfileContent(
+        user = user,
+        state = state,
+        isAdmin = viewModel.isAdmin,
+        onCreateAccount = { showLink = true },
+        onOpenAdmin = onOpenAdmin,
+        onSignOut = { if (user.isGuest) confirmGuestSignOut = true else viewModel.signOut() },
+    )
 
     if (showLink) {
         LinkAccountDialog(
@@ -163,6 +84,105 @@ fun ProfileScreen(user: AppUser, viewModel: ProfileViewModel, onOpenAdmin: () ->
             dismissButton = { TextButton(onClick = { confirmGuestSignOut = false }) { Text("Keep me signed in") } },
         )
     }
+}
+
+/** Stateless Profile layout, separated from the ViewModel so screenshot tests can render it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ProfileContent(
+    user: AppUser,
+    state: ProfileState,
+    isAdmin: Boolean,
+    onCreateAccount: () -> Unit,
+    onOpenAdmin: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Header(user)
+
+        if (user.isGuest) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                shape = MaterialTheme.shapes.large,
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("You're using a guest account", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Your shelf, wishlist and wear log are saved to this guest account only. If you sign out or reinstall, they're gone. Create an account to keep them.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Button(onClick = onCreateAccount) { Text("Create account") }
+                }
+            }
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Stat(state.bottles.toString(), if (state.bottles == 1) "bottle" else "bottles", Modifier.weight(1f))
+            Stat(formatPrice(state.collectionValue), "est. value", Modifier.weight(1f))
+            Stat(state.wears.toString(), if (state.wears == 1) "wear" else "wears", Modifier.weight(1f))
+        }
+
+        SectionLabel("Scent passport")
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            shape = MaterialTheme.shapes.large,
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                val count = state.countries.size
+                Text(
+                    when (count) {
+                        0 -> "Countries of origin from your shelf show up here."
+                        1 -> "Your shelf comes from 1 country."
+                        else -> "Your shelf comes from $count countries."
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                CountriesMap(
+                    countries = state.countries.map { it.first },
+                    description = "World map highlighting $count countries of origin",
+                )
+                if (count > 0) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        state.countries.forEach { (country, n) ->
+                            Text(
+                                "${countryDisplayName(country)}  $n",
+                                style = MaterialTheme.typography.labelMedium,
+                                modifier = Modifier
+                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small)
+                                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        val earned = state.badges.count { it.earned }
+        SectionLabel("Badges  ·  $earned of ${state.badges.size}")
+        state.badges.sortedByDescending { it.earned }.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                pair.forEach { BadgeCard(it, Modifier.weight(1f)) }
+                if (pair.size == 1) Box(Modifier.weight(1f))
+            }
+        }
+
+        if (isAdmin) {
+            Button(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth()) { Text("Open admin tools") }
+        }
+        OutlinedButton(
+            onClick = onSignOut,
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Sign out") }
+    }
+
 }
 
 @Composable
@@ -208,10 +228,10 @@ private fun Stat(value: String, label: String, modifier: Modifier) {
 private fun BadgeCard(badge: Badge, modifier: Modifier) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         modifier = modifier,
     ) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(
                 if (badge.earned) Icons.Filled.WorkspacePremium else Icons.Filled.Lock,
                 contentDescription = if (badge.earned) "Earned" else "Locked",
@@ -277,3 +297,9 @@ private fun LinkAccountDialog(
         dismissButton = { TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") } },
     )
 }
+
+private val lowercaseWords = setOf("of", "and", "the", "d'ivoire")
+
+/** "united states of america" becomes "United States of America". */
+internal fun countryDisplayName(key: String): String =
+    key.split(" ").mapIndexed { i, word -> if (i > 0 && word in lowercaseWords) word else word.capitalized() }.joinToString(" ")
