@@ -23,7 +23,7 @@ private data class Piece(val x: Float, val speed: Float, val drift: Float, val s
 fun ConfettiBurst(key: Any, onFinished: () -> Unit) {
     val progress = remember(key) { Animatable(0f) }
     val pieces = remember(key) {
-        val colors = listOf(VaultColors.Gold, Color.White, VaultColors.GoldDim, Color(0xFFE8D5B0))
+        val colors = listOf(VaultColors.Gold, Color.White, VaultColors.OnGoldContainer, VaultColors.GoldContainer)
         List(80) {
             Piece(
                 x = Random.nextFloat(),

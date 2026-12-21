@@ -70,18 +70,53 @@ fun HomeScreen(
     var picking by remember { mutableStateOf(false) }
     LaunchedEffect(viewModel) { viewModel.messages.collect { snackbar.showSnackbar(it) } }
 
+    HomeContent(
+        user = user,
+        state = state,
+        snackbar = snackbar,
+        onPick = { picking = true },
+        onWearSuggestion = { state.suggestion?.let(viewModel::logWear) },
+        onCompliment = viewModel::addCompliment,
+        onOpenSaved = onOpenSaved,
+        onOpenWearLog = onOpenWearLog,
+        onAddToShelf = onAddToShelf,
+    )
+
+    if (picking) {
+        WearPickerSheet(
+            shelf = state.shelf,
+            onDismiss = { picking = false },
+            onPick = { viewModel.logWear(it); picking = false },
+        )
+    }
+}
+
+/** Stateless Home layout, separated from the ViewModel so screenshot tests can render it. */
+@Composable
+fun HomeContent(
+    user: AppUser,
+    state: HomeState,
+    onPick: () -> Unit,
+    onWearSuggestion: () -> Unit,
+    onCompliment: (Wear) -> Unit,
+    onOpenSaved: (SavedFragrance) -> Unit,
+    onOpenWearLog: () -> Unit,
+    onAddToShelf: () -> Unit,
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    now: LocalTime = LocalTime.now(),
+) {
     Box(Modifier.fillMaxSize().statusBarsPadding()) {
         if (state.loading) {
             LoadingState()
         } else {
             LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                item { Greeting(user) }
+                item { Greeting(user, now) }
                 item {
                     TodayCard(
                         state = state,
-                        onPick = { picking = true },
-                        onWearSuggestion = { state.suggestion?.let(viewModel::logWear) },
-                        onCompliment = viewModel::addCompliment,
+                        onPick = onPick,
+                        onWearSuggestion = onWearSuggestion,
+                        onCompliment = onCompliment,
                         onAddToShelf = onAddToShelf,
                     )
                 }
@@ -127,18 +162,11 @@ fun HomeScreen(
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(16.dp))
     }
 
-    if (picking) {
-        WearPickerSheet(
-            shelf = state.shelf,
-            onDismiss = { picking = false },
-            onPick = { viewModel.logWear(it); picking = false },
-        )
-    }
 }
 
 @Composable
-private fun Greeting(user: AppUser) {
-    val hour = LocalTime.now().hour
+private fun Greeting(user: AppUser, now: LocalTime) {
+    val hour = now.hour
     val part = when (hour) {
         in 5..11 -> "Good morning"
         in 12..17 -> "Good afternoon"

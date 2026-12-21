@@ -160,7 +160,7 @@ fun WishlistTab(
 fun priorityColor(priority: Priority): Color = when (priority) {
     Priority.High -> VaultColors.Error
     Priority.Medium -> VaultColors.Warning
-    Priority.Low -> VaultColors.Outline
+    Priority.Low -> VaultColors.TextSecondary
 }
 
 @Composable

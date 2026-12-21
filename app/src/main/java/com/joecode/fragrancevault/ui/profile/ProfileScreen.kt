@@ -51,13 +51,53 @@ import com.joecode.fragrancevault.ui.components.SectionLabel
 import com.joecode.fragrancevault.ui.util.capitalized
 import com.joecode.fragrancevault.ui.util.formatPrice
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfileScreen(user: AppUser, viewModel: ProfileViewModel, onOpenAdmin: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showLink by rememberSaveable { mutableStateOf(false) }
     var confirmGuestSignOut by rememberSaveable { mutableStateOf(false) }
 
+    ProfileContent(
+        user = user,
+        state = state,
+        isAdmin = viewModel.isAdmin,
+        onCreateAccount = { showLink = true },
+        onOpenAdmin = onOpenAdmin,
+        onSignOut = { if (user.isGuest) confirmGuestSignOut = true else viewModel.signOut() },
+    )
+
+    if (showLink) {
+        LinkAccountDialog(
+            busy = viewModel.linking,
+            error = viewModel.linkError,
+            onDismiss = { showLink = false; viewModel.clearLinkError() },
+            onSubmit = { email, password -> viewModel.linkGuest(email, password) { showLink = false } },
+        )
+    }
+    if (confirmGuestSignOut) {
+        AlertDialog(
+            onDismissRequest = { confirmGuestSignOut = false },
+            title = { Text("Sign out of the guest account?") },
+            text = { Text("Everything you saved as a guest will be lost. Create an account first to keep it.") },
+            confirmButton = {
+                TextButton(onClick = { confirmGuestSignOut = false; viewModel.signOut() }) { Text("Sign out and lose data") }
+            },
+            dismissButton = { TextButton(onClick = { confirmGuestSignOut = false }) { Text("Keep me signed in") } },
+        )
+    }
+}
+
+/** Stateless Profile layout, separated from the ViewModel so screenshot tests can render it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ProfileContent(
+    user: AppUser,
+    state: ProfileState,
+    isAdmin: Boolean,
+    onCreateAccount: () -> Unit,
+    onOpenAdmin: () -> Unit,
+    onSignOut: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -80,7 +120,7 @@ fun ProfileScreen(user: AppUser, viewModel: ProfileViewModel, onOpenAdmin: () ->
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Button(onClick = { showLink = true }) { Text("Create account") }
+                    Button(onClick = onCreateAccount) { Text("Create account") }
                 }
             }
         }
@@ -135,34 +175,15 @@ fun ProfileScreen(user: AppUser, viewModel: ProfileViewModel, onOpenAdmin: () ->
             }
         }
 
-        if (viewModel.isAdmin) {
+        if (isAdmin) {
             Button(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth()) { Text("Open admin tools") }
         }
         OutlinedButton(
-            onClick = { if (user.isGuest) confirmGuestSignOut = true else viewModel.signOut() },
+            onClick = onSignOut,
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Sign out") }
     }
 
-    if (showLink) {
-        LinkAccountDialog(
-            busy = viewModel.linking,
-            error = viewModel.linkError,
-            onDismiss = { showLink = false; viewModel.clearLinkError() },
-            onSubmit = { email, password -> viewModel.linkGuest(email, password) { showLink = false } },
-        )
-    }
-    if (confirmGuestSignOut) {
-        AlertDialog(
-            onDismissRequest = { confirmGuestSignOut = false },
-            title = { Text("Sign out of the guest account?") },
-            text = { Text("Everything you saved as a guest will be lost. Create an account first to keep it.") },
-            confirmButton = {
-                TextButton(onClick = { confirmGuestSignOut = false; viewModel.signOut() }) { Text("Sign out and lose data") }
-            },
-            dismissButton = { TextButton(onClick = { confirmGuestSignOut = false }) { Text("Keep me signed in") } },
-        )
-    }
 }
 
 @Composable

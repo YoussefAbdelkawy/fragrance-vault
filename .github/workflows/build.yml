@@ -34,7 +34,7 @@ jobs:
           fi
 
       - name: Build and test
-        run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug -Proborazzi.test.record=true --stacktrace
 
       - uses: actions/upload-artifact@v5
         if: always()
@@ -42,3 +42,10 @@ jobs:
           name: reports
           path: app/build/reports
           retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screenshots
+          path: app/build/outputs/roborazzi
+          retention-days: 14
