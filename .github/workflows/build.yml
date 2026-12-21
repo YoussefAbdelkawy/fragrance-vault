@@ -49,3 +49,15 @@ jobs:
           name: screenshots
           path: app/build/outputs/roborazzi
           retention-days: 14
+
+      # Prints a small copy of each screenshot into the log between markers,
+      # so screenshots can be reviewed from the job log as well as the artifact.
+      - name: Print screenshot previews
+        if: success()
+        run: |
+          for f in app/build/outputs/roborazzi/*.png; do
+            echo "SHOT-BEGIN $(basename "$f" .png)"
+            convert "$f" -resize 540x -quality 80 jpg:- | base64 -w0
+            echo
+            echo "SHOT-END"
+          done
