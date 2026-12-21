@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -134,9 +135,26 @@ private fun PendingTab(pending: List<PendingSubmission>?, onReview: (PendingSubm
 private fun AdminsTab(viewModel: AdminViewModel) {
     var email by rememberSaveable { mutableStateOf("") }
     var revoking by remember { mutableStateOf<AdminEntry?>(null) }
+    val context = LocalContext.current
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
-            Text("Grant admin access", style = MaterialTheme.typography.titleMedium)
+            Text("Starter catalogue", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "Adds about a hundred well-known fragrances. Anything already in the catalogue is skipped, so it's safe to run again.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+            )
+            OutlinedButton(
+                onClick = {
+                    val json = context.assets.open("catalogue/starter.json").bufferedReader().use { it.readText() }
+                    viewModel.importStarter(json)
+                },
+                enabled = !viewModel.importing,
+            ) { Text(if (viewModel.importing) "Importing" else "Import starter catalogue") }
+        }
+        item {
+            Text("Grant admin access", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = email,

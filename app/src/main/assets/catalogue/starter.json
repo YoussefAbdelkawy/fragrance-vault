@@ -1,0 +1,6209 @@
+{
+ "version": 1,
+ "fragrances": [
+  {
+   "id": "creed-aventus",
+   "name": "Aventus",
+   "brand": "Creed",
+   "country": "France",
+   "year": "2010",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 445.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fruity",
+    "woody",
+    "smoky",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Pineapple",
+     "Bergamot",
+     "Black currant",
+     "Apple"
+    ],
+    "middle": [
+     "Birch",
+     "Patchouli",
+     "Jasmine",
+     "Moroccan rose"
+    ],
+    "base": [
+     "Musk",
+     "Oakmoss",
+     "Ambergris",
+     "Vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "creed-green-irish-tweed",
+   "name": "Green Irish Tweed",
+   "brand": "Creed",
+   "country": "France",
+   "year": "1985",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 445.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "green",
+    "fresh",
+    "aromatic",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Lemon verbena",
+     "Peppermint"
+    ],
+    "middle": [
+     "Violet leaf",
+     "Iris"
+    ],
+    "base": [
+     "Sandalwood",
+     "Ambergris"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "creed-silver-mountain-water",
+   "name": "Silver Mountain Water",
+   "brand": "Creed",
+   "country": "France",
+   "year": "1995",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 445.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "fresh",
+    "citrus",
+    "metallic",
+    "green"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Mandarin"
+    ],
+    "middle": [
+     "Green tea",
+     "Black currant"
+    ],
+    "base": [
+     "Musk",
+     "Petitgrain",
+     "Sandalwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.4
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "chanel-bleu-de-chanel",
+   "name": "Bleu de Chanel",
+   "brand": "Chanel",
+   "country": "France",
+   "year": "2010",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 135.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "woody",
+    "aromatic",
+    "fresh spicy"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Lemon",
+     "Mint",
+     "Pink pepper"
+    ],
+    "middle": [
+     "Ginger",
+     "Nutmeg",
+     "Jasmine",
+     "Iso E Super"
+    ],
+    "base": [
+     "Incense",
+     "Vetiver",
+     "Cedar",
+     "Sandalwood",
+     "Labdanum"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.5
+    }
+   ],
+   "blindBuyScore": 9.0
+  },
+  {
+   "id": "chanel-bleu-de-chanel-eau-de-parfum",
+   "name": "Bleu de Chanel Eau de Parfum",
+   "brand": "Chanel",
+   "country": "France",
+   "year": "2014",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 155.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "woody",
+    "amber",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Lemon",
+     "Mint",
+     "Bergamot"
+    ],
+    "middle": [
+     "Ginger",
+     "Nutmeg",
+     "Jasmine"
+    ],
+    "base": [
+     "Incense",
+     "Sandalwood",
+     "Cedar",
+     "Amberwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 9.0
+  },
+  {
+   "id": "chanel-allure-homme-sport",
+   "name": "Allure Homme Sport",
+   "brand": "Chanel",
+   "country": "France",
+   "year": "2004",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 125.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "fresh",
+    "aromatic",
+    "musky"
+   ],
+   "notes": {
+    "top": [
+     "Orange",
+     "Aldehydes",
+     "Sea notes"
+    ],
+    "middle": [
+     "Pepper",
+     "Neroli",
+     "Cedar"
+    ],
+    "base": [
+     "Tonka bean",
+     "Vanilla",
+     "White musk",
+     "Vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "chanel-coco-mademoiselle",
+   "name": "Coco Mademoiselle",
+   "brand": "Chanel",
+   "country": "France",
+   "year": "2001",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 150.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "citrus",
+    "rose",
+    "patchouli",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Orange",
+     "Bergamot",
+     "Grapefruit"
+    ],
+    "middle": [
+     "Rose",
+     "Jasmine",
+     "Litchi"
+    ],
+    "base": [
+     "Patchouli",
+     "Vetiver",
+     "Vanilla",
+     "White musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "chanel-no-5",
+   "name": "No. 5",
+   "brand": "Chanel",
+   "country": "France",
+   "year": "1921",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 165.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "aldehydic",
+    "floral",
+    "powdery",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Aldehydes",
+     "Ylang-ylang",
+     "Neroli",
+     "Bergamot"
+    ],
+    "middle": [
+     "Iris",
+     "Jasmine",
+     "Rose",
+     "Lily of the valley"
+    ],
+    "base": [
+     "Civet",
+     "Amber",
+     "Sandalwood",
+     "Vanilla",
+     "Vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "chanel-chance-eau-tendre",
+   "name": "Chance Eau Tendre",
+   "brand": "Chanel",
+   "country": "France",
+   "year": "2010",
+   "gender": "for women",
+   "oilType": "Eau de Toilette",
+   "price": 135.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "fruity",
+    "floral",
+    "fresh",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Quince"
+    ],
+    "middle": [
+     "Jasmine",
+     "Hyacinth"
+    ],
+    "base": [
+     "White musk",
+     "Iris",
+     "Cedar",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.8
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "dior-sauvage",
+   "name": "Sauvage",
+   "brand": "Dior",
+   "country": "France",
+   "year": "2015",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 125.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fresh spicy",
+    "amber",
+    "citrus",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Calabrian bergamot",
+     "Pepper"
+    ],
+    "middle": [
+     "Sichuan pepper",
+     "Lavender",
+     "Pink pepper",
+     "Vetiver",
+     "Patchouli",
+     "Geranium",
+     "Elemi"
+    ],
+    "base": [
+     "Ambroxan",
+     "Cedar",
+     "Labdanum"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 9.0
+  },
+  {
+   "id": "dior-sauvage-elixir",
+   "name": "Sauvage Elixir",
+   "brand": "Dior",
+   "country": "France",
+   "year": "2021",
+   "gender": "for men",
+   "oilType": "Extrait de Parfum",
+   "price": 185.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "warm spicy",
+    "lavender",
+    "amber",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Cinnamon",
+     "Nutmeg",
+     "Cardamom",
+     "Grapefruit"
+    ],
+    "middle": [
+     "Lavender"
+    ],
+    "base": [
+     "Licorice",
+     "Sandalwood",
+     "Amber",
+     "Patchouli",
+     "Haitian vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "dior-dior-homme-intense",
+   "name": "Dior Homme Intense",
+   "brand": "Dior",
+   "country": "France",
+   "year": "2011",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 150.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "iris",
+    "powdery",
+    "woody",
+    "amber"
+   ],
+   "notes": {
+    "top": [
+     "Lavender"
+    ],
+    "middle": [
+     "Iris",
+     "Ambrette",
+     "Pear"
+    ],
+    "base": [
+     "Virginia cedar",
+     "Vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "dior-fahrenheit",
+   "name": "Fahrenheit",
+   "brand": "Dior",
+   "country": "France",
+   "year": "1988",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 115.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "leather",
+    "violet",
+    "woody",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Nutmeg flower",
+     "Lavender",
+     "Cedar",
+     "Mandarin",
+     "Chamomile",
+     "Bergamot",
+     "Lemon"
+    ],
+    "middle": [
+     "Nutmeg",
+     "Honeysuckle",
+     "Carnation",
+     "Jasmine",
+     "Violet leaf",
+     "Lily of the valley",
+     "Rose"
+    ],
+    "base": [
+     "Leather",
+     "Vetiver",
+     "Musk",
+     "Amber",
+     "Patchouli",
+     "Tonka bean"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "dior-j-adore",
+   "name": "J'adore",
+   "brand": "Dior",
+   "country": "France",
+   "year": "1999",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 160.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "white floral",
+    "fruity",
+    "floral",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Melon",
+     "Magnolia",
+     "Peach",
+     "Mandarin",
+     "Bergamot"
+    ],
+    "middle": [
+     "Jasmine",
+     "Lily of the valley",
+     "Tuberose",
+     "Freesia",
+     "Rose",
+     "Orchid",
+     "Plum",
+     "Violet"
+    ],
+    "base": [
+     "Musk",
+     "Vanilla",
+     "Blackberry",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.8
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "dior-miss-dior",
+   "name": "Miss Dior",
+   "brand": "Dior",
+   "country": "France",
+   "year": "2017",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 150.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "rose",
+    "floral",
+    "fruity",
+    "patchouli"
+   ],
+   "notes": {
+    "top": [
+     "Mandarin",
+     "Blood orange"
+    ],
+    "middle": [
+     "Grasse rose",
+     "Peony",
+     "Lily of the valley"
+    ],
+    "base": [
+     "Patchouli",
+     "Rosewood",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "hermes-terre-d-hermes",
+   "name": "Terre d'Hermes",
+   "brand": "Hermes",
+   "country": "France",
+   "year": "2006",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 125.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "woody",
+    "earthy",
+    "mineral"
+   ],
+   "notes": {
+    "top": [
+     "Orange",
+     "Grapefruit"
+    ],
+    "middle": [
+     "Pepper",
+     "Pelargonium",
+     "Flint"
+    ],
+    "base": [
+     "Vetiver",
+     "Cedar",
+     "Patchouli",
+     "Benzoin"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 9.0
+  },
+  {
+   "id": "hermes-un-jardin-sur-le-nil",
+   "name": "Un Jardin sur le Nil",
+   "brand": "Hermes",
+   "country": "France",
+   "year": "2005",
+   "gender": "for women and men",
+   "oilType": "Eau de Toilette",
+   "price": 125.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "green",
+    "citrus",
+    "fruity",
+    "aquatic"
+   ],
+   "notes": {
+    "top": [
+     "Green mango",
+     "Lotus",
+     "Grapefruit",
+     "Carrot"
+    ],
+    "middle": [
+     "Calamus",
+     "Hyacinth",
+     "Peony",
+     "Orange"
+    ],
+    "base": [
+     "Sycamore",
+     "Incense",
+     "Iris",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "giorgio-armani-acqua-di-gio",
+   "name": "Acqua di Gio",
+   "brand": "Giorgio Armani",
+   "country": "Italy",
+   "year": "1996",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 105.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "aquatic",
+    "citrus",
+    "aromatic",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Lime",
+     "Lemon",
+     "Bergamot",
+     "Jasmine",
+     "Orange",
+     "Mandarin",
+     "Neroli"
+    ],
+    "middle": [
+     "Sea notes",
+     "Jasmine",
+     "Calone",
+     "Rosemary",
+     "Peach",
+     "Freesia",
+     "Hyacinth",
+     "Cyclamen",
+     "Violet",
+     "Coriander",
+     "Nutmeg",
+     "Rose",
+     "Mignonette"
+    ],
+    "base": [
+     "White musk",
+     "Cedar",
+     "Oakmoss",
+     "Patchouli",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "giorgio-armani-acqua-di-gio-profumo",
+   "name": "Acqua di Gio Profumo",
+   "brand": "Giorgio Armani",
+   "country": "Italy",
+   "year": "2015",
+   "gender": "for men",
+   "oilType": "Parfum",
+   "price": 135.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "aquatic",
+    "aromatic",
+    "citrus",
+    "amber"
+   ],
+   "notes": {
+    "top": [
+     "Sea notes",
+     "Bergamot"
+    ],
+    "middle": [
+     "Rosemary",
+     "Sage",
+     "Geranium"
+    ],
+    "base": [
+     "Incense",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 9.0
+  },
+  {
+   "id": "giorgio-armani-armani-code",
+   "name": "Armani Code",
+   "brand": "Giorgio Armani",
+   "country": "Italy",
+   "year": "2004",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 110.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "warm spicy",
+    "tobacco",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Lemon",
+     "Bergamot"
+    ],
+    "middle": [
+     "Star anise",
+     "Olive blossom",
+     "Guaiac wood"
+    ],
+    "base": [
+     "Leather",
+     "Tonka bean",
+     "Tobacco"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "giorgio-armani-si",
+   "name": "Si",
+   "brand": "Giorgio Armani",
+   "country": "Italy",
+   "year": "2013",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fruity",
+    "sweet",
+    "vanilla",
+    "chypre"
+   ],
+   "notes": {
+    "top": [
+     "Black currant nectar"
+    ],
+    "middle": [
+     "Rose",
+     "Freesia"
+    ],
+    "base": [
+     "Patchouli",
+     "Vanilla",
+     "Ambroxan",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "dolce-gabbana-light-blue",
+   "name": "Light Blue",
+   "brand": "Dolce & Gabbana",
+   "country": "Italy",
+   "year": "2001",
+   "gender": "for women",
+   "oilType": "Eau de Toilette",
+   "price": 105.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "fresh",
+    "woody",
+    "fruity"
+   ],
+   "notes": {
+    "top": [
+     "Sicilian lemon",
+     "Apple",
+     "Cedar",
+     "Bellflower"
+    ],
+    "middle": [
+     "Bamboo",
+     "Jasmine",
+     "White rose"
+    ],
+    "base": [
+     "Cedar",
+     "Musk",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "dolce-gabbana-the-one-for-men",
+   "name": "The One for Men",
+   "brand": "Dolce & Gabbana",
+   "country": "Italy",
+   "year": "2008",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 110.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "warm spicy",
+    "tobacco",
+    "amber",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Coriander",
+     "Basil"
+    ],
+    "middle": [
+     "Ginger",
+     "Cardamom",
+     "Orange blossom"
+    ],
+    "base": [
+     "Amber",
+     "Tobacco",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "dolce-gabbana-light-blue-pour-homme",
+   "name": "Light Blue Pour Homme",
+   "brand": "Dolce & Gabbana",
+   "country": "Italy",
+   "year": "2007",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "aromatic",
+    "fresh spicy",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Bergamot",
+     "Sicilian mandarin",
+     "Juniper"
+    ],
+    "middle": [
+     "Pepper",
+     "Rosemary",
+     "Brazilian rosewood"
+    ],
+    "base": [
+     "Musk",
+     "Incense",
+     "Oakmoss"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "jean-paul-gaultier-le-male",
+   "name": "Le Male",
+   "brand": "Jean Paul Gaultier",
+   "country": "France",
+   "year": "1995",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "lavender",
+    "vanilla",
+    "aromatic",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Mint",
+     "Lavender",
+     "Cardamom",
+     "Bergamot",
+     "Artemisia"
+    ],
+    "middle": [
+     "Cinnamon",
+     "Orange blossom",
+     "Cumin"
+    ],
+    "base": [
+     "Vanilla",
+     "Tonka bean",
+     "Amber",
+     "Sandalwood",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "jean-paul-gaultier-le-male-le-parfum",
+   "name": "Le Male Le Parfum",
+   "brand": "Jean Paul Gaultier",
+   "country": "France",
+   "year": "2020",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 120.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "lavender",
+    "vanilla",
+    "warm spicy",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Cardamom"
+    ],
+    "middle": [
+     "Lavender",
+     "Iris"
+    ],
+    "base": [
+     "Vanilla",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "jean-paul-gaultier-ultra-male",
+   "name": "Ultra Male",
+   "brand": "Jean Paul Gaultier",
+   "country": "France",
+   "year": "2015",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 110.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "sweet",
+    "vanilla",
+    "fruity",
+    "lavender"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Lavender",
+     "Mint",
+     "Bergamot",
+     "Lemon"
+    ],
+    "middle": [
+     "Cinnamon",
+     "Clary sage",
+     "Caraway"
+    ],
+    "base": [
+     "Black vanilla",
+     "Amber",
+     "Patchouli",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "yves-saint-laurent-y-eau-de-parfum",
+   "name": "Y Eau de Parfum",
+   "brand": "Yves Saint Laurent",
+   "country": "France",
+   "year": "2018",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 125.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fresh spicy",
+    "aromatic",
+    "amber",
+    "fruity"
+   ],
+   "notes": {
+    "top": [
+     "Apple",
+     "Ginger",
+     "Bergamot"
+    ],
+    "middle": [
+     "Sage",
+     "Juniper berries",
+     "Geranium"
+    ],
+    "base": [
+     "Amberwood",
+     "Tonka bean",
+     "Cedar",
+     "Vetiver",
+     "Olibanum"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.5
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "yves-saint-laurent-la-nuit-de-l-homme",
+   "name": "La Nuit de l'Homme",
+   "brand": "Yves Saint Laurent",
+   "country": "France",
+   "year": "2009",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 110.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "warm spicy",
+    "lavender",
+    "aromatic",
+    "fresh spicy"
+   ],
+   "notes": {
+    "top": [
+     "Cardamom"
+    ],
+    "middle": [
+     "Lavender",
+     "Virginia cedar",
+     "Bergamot"
+    ],
+    "base": [
+     "Vetiver",
+     "Caraway"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "yves-saint-laurent-libre",
+   "name": "Libre",
+   "brand": "Yves Saint Laurent",
+   "country": "France",
+   "year": "2019",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 140.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "lavender",
+    "citrus",
+    "vanilla",
+    "floral"
+   ],
+   "notes": {
+    "top": [
+     "Lavender",
+     "Mandarin",
+     "Black currant",
+     "Petitgrain"
+    ],
+    "middle": [
+     "Lavender",
+     "Orange blossom",
+     "Jasmine"
+    ],
+    "base": [
+     "Madagascar vanilla",
+     "Musk",
+     "Cedar",
+     "Ambergris"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.4
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "yves-saint-laurent-black-opium",
+   "name": "Black Opium",
+   "brand": "Yves Saint Laurent",
+   "country": "France",
+   "year": "2014",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "coffee",
+    "vanilla",
+    "sweet",
+    "white floral"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Pink pepper",
+     "Orange blossom"
+    ],
+    "middle": [
+     "Coffee",
+     "Jasmine",
+     "Bitter almond",
+     "Licorice"
+    ],
+    "base": [
+     "Vanilla",
+     "Patchouli",
+     "Cedar",
+     "Cashmere wood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "tom-ford-tobacco-vanille",
+   "name": "Tobacco Vanille",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2007",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 295.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "tobacco",
+    "vanilla",
+    "sweet",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Tobacco leaf",
+     "Spicy notes"
+    ],
+    "middle": [
+     "Vanilla",
+     "Cacao",
+     "Tonka bean",
+     "Tobacco blossom"
+    ],
+    "base": [
+     "Dried fruits",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "tom-ford-oud-wood",
+   "name": "Oud Wood",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2007",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 295.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "oud",
+    "woody",
+    "warm spicy",
+    "smoky"
+   ],
+   "notes": {
+    "top": [
+     "Oud",
+     "Rosewood",
+     "Cardamom",
+     "Sichuan pepper"
+    ],
+    "middle": [
+     "Sandalwood",
+     "Vetiver"
+    ],
+    "base": [
+     "Tonka bean",
+     "Vanilla",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "tom-ford-tuscan-leather",
+   "name": "Tuscan Leather",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2007",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 295.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "leather",
+    "fruity",
+    "animalic",
+    "smoky"
+   ],
+   "notes": {
+    "top": [
+     "Saffron",
+     "Raspberry",
+     "Thyme"
+    ],
+    "middle": [
+     "Olibanum",
+     "Jasmine"
+    ],
+    "base": [
+     "Leather",
+     "Suede",
+     "Amber",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "tom-ford-lost-cherry",
+   "name": "Lost Cherry",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2018",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 395.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "cherry",
+    "sweet",
+    "almond",
+    "fruity"
+   ],
+   "notes": {
+    "top": [
+     "Black cherry",
+     "Cherry liqueur",
+     "Bitter almond"
+    ],
+    "middle": [
+     "Turkish rose",
+     "Jasmine sambac"
+    ],
+    "base": [
+     "Peru balsam",
+     "Roasted tonka",
+     "Sandalwood",
+     "Vetiver",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "tom-ford-neroli-portofino",
+   "name": "Neroli Portofino",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2011",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 295.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "aromatic",
+    "fresh",
+    "white floral"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Mandarin",
+     "Lemon",
+     "Lavender",
+     "Myrtle",
+     "Rosemary"
+    ],
+    "middle": [
+     "Neroli",
+     "Orange blossom",
+     "Pittosporum",
+     "Jasmine"
+    ],
+    "base": [
+     "Amber",
+     "Angelica",
+     "Ambrette"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "tom-ford-ombre-leather",
+   "name": "Ombre Leather",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2018",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 160.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "leather",
+    "animalic",
+    "floral",
+    "smoky"
+   ],
+   "notes": {
+    "top": [
+     "Cardamom"
+    ],
+    "middle": [
+     "Leather",
+     "Jasmine sambac"
+    ],
+    "base": [
+     "Amber",
+     "Moss",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "maison-francis-kurkdjian-baccarat-rouge-540",
+   "name": "Baccarat Rouge 540",
+   "brand": "Maison Francis Kurkdjian",
+   "country": "France",
+   "year": "2015",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 325.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "amber",
+    "woody",
+    "warm spicy",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Saffron",
+     "Jasmine"
+    ],
+    "middle": [
+     "Amberwood",
+     "Ambergris"
+    ],
+    "base": [
+     "Fir resin",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.4
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "maison-francis-kurkdjian-grand-soir",
+   "name": "Grand Soir",
+   "brand": "Maison Francis Kurkdjian",
+   "country": "France",
+   "year": "2016",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 325.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "amber",
+    "vanilla",
+    "balsamic",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Spanish labdanum"
+    ],
+    "middle": [
+     "Benzoin"
+    ],
+    "base": [
+     "Tonka bean",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "maison-francis-kurkdjian-aqua-universalis",
+   "name": "Aqua Universalis",
+   "brand": "Maison Francis Kurkdjian",
+   "country": "France",
+   "year": "2009",
+   "gender": "for women and men",
+   "oilType": "Eau de Toilette",
+   "price": 235.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "citrus",
+    "musky",
+    "white floral",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Lemon"
+    ],
+    "middle": [
+     "Lily of the valley",
+     "Sweet pea"
+    ],
+    "base": [
+     "Musk",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.4
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "amouage-interlude-man",
+   "name": "Interlude Man",
+   "brand": "Amouage",
+   "country": "Oman",
+   "year": "2012",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 380.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "smoky",
+    "amber",
+    "warm spicy",
+    "balsamic"
+   ],
+   "notes": {
+    "top": [
+     "Oregano",
+     "Pimento",
+     "Bergamot"
+    ],
+    "middle": [
+     "Incense",
+     "Opoponax",
+     "Amber",
+     "Cistus"
+    ],
+    "base": [
+     "Leather",
+     "Agarwood",
+     "Sandalwood",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "amouage-reflection-man",
+   "name": "Reflection Man",
+   "brand": "Amouage",
+   "country": "Oman",
+   "year": "2007",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 380.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "white floral",
+    "powdery",
+    "woody",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Rosemary",
+     "Pink pepper",
+     "Petitgrain"
+    ],
+    "middle": [
+     "Jasmine",
+     "Orris",
+     "Neroli",
+     "Ylang-ylang"
+    ],
+    "base": [
+     "Sandalwood",
+     "Cedar",
+     "Vetiver",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "amouage-jubilation-xxv",
+   "name": "Jubilation XXV",
+   "brand": "Amouage",
+   "country": "Oman",
+   "year": "2007",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 380.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "amber",
+    "fruity",
+    "woody",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Orange",
+     "Coriander",
+     "Blackberry",
+     "Davana"
+    ],
+    "middle": [
+     "Frankincense",
+     "Cinnamon",
+     "Honey",
+     "Rose",
+     "Celery",
+     "Orchid"
+    ],
+    "base": [
+     "Oud",
+     "Myrrh",
+     "Patchouli",
+     "Ambergris",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "comme-des-garcons-wonderwood",
+   "name": "Wonderwood",
+   "brand": "Comme des Garcons",
+   "country": "Japan",
+   "year": "2010",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 150.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "woody",
+    "aromatic",
+    "smoky",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Pepper",
+     "Bergamot",
+     "Nutmeg"
+    ],
+    "middle": [
+     "Cedar",
+     "Sandalwood",
+     "Guaiac wood",
+     "Vetiver"
+    ],
+    "base": [
+     "Oud",
+     "Cashmeran"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "xerjoff-erba-pura",
+   "name": "Erba Pura",
+   "brand": "Xerjoff",
+   "country": "Italy",
+   "year": "2019",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 245.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "fruity",
+    "sweet",
+    "citrus",
+    "musky"
+   ],
+   "notes": {
+    "top": [
+     "Sicilian orange",
+     "Calabrian bergamot",
+     "Lemon"
+    ],
+    "middle": [
+     "Fruity notes"
+    ],
+    "base": [
+     "White musk",
+     "Madagascar vanilla",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "xerjoff-naxos",
+   "name": "Naxos",
+   "brand": "Xerjoff",
+   "country": "Italy",
+   "year": "2015",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 250.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "honey",
+    "tobacco",
+    "lavender",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Lavender",
+     "Bergamot",
+     "Lemon"
+    ],
+    "middle": [
+     "Honey",
+     "Cinnamon",
+     "Cashmeran",
+     "Jasmine sambac"
+    ],
+    "base": [
+     "Tobacco leaf",
+     "Tonka bean",
+     "Vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "parfums-de-marly-layton",
+   "name": "Layton",
+   "brand": "Parfums de Marly",
+   "country": "France",
+   "year": "2016",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 250.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "vanilla",
+    "warm spicy",
+    "fresh spicy",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Apple",
+     "Lavender",
+     "Bergamot",
+     "Mandarin"
+    ],
+    "middle": [
+     "Geranium",
+     "Violet",
+     "Jasmine"
+    ],
+    "base": [
+     "Vanilla",
+     "Cardamom",
+     "Sandalwood",
+     "Pepper",
+     "Patchouli",
+     "Guaiac wood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "parfums-de-marly-pegasus",
+   "name": "Pegasus",
+   "brand": "Parfums de Marly",
+   "country": "France",
+   "year": "2011",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 250.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "almond",
+    "vanilla",
+    "sweet",
+    "lavender"
+   ],
+   "notes": {
+    "top": [
+     "Heliotrope",
+     "Cumin",
+     "Bergamot"
+    ],
+    "middle": [
+     "Bitter almond",
+     "Lavender",
+     "Jasmine"
+    ],
+    "base": [
+     "Vanilla",
+     "Sandalwood",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "parfums-de-marly-delina",
+   "name": "Delina",
+   "brand": "Parfums de Marly",
+   "country": "France",
+   "year": "2017",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 250.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "rose",
+    "fruity",
+    "floral",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Litchi",
+     "Rhubarb",
+     "Bergamot",
+     "Nutmeg"
+    ],
+    "middle": [
+     "Turkish rose",
+     "Peony",
+     "Vanilla"
+    ],
+    "base": [
+     "Cashmeran",
+     "Musk",
+     "Incense",
+     "Vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.5
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "viktor-rolf-spicebomb-extreme",
+   "name": "Spicebomb Extreme",
+   "brand": "Viktor & Rolf",
+   "country": "Netherlands",
+   "year": "2015",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 135.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "warm spicy",
+    "tobacco",
+    "vanilla",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Black pepper",
+     "Caraway"
+    ],
+    "middle": [
+     "Cinnamon",
+     "Lavender",
+     "Saffron"
+    ],
+    "base": [
+     "Tobacco",
+     "Vanilla",
+     "Bourbon vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "viktor-rolf-flowerbomb",
+   "name": "Flowerbomb",
+   "brand": "Viktor & Rolf",
+   "country": "Netherlands",
+   "year": "2005",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 140.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "sweet",
+    "floral",
+    "patchouli",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Tea",
+     "Bergamot",
+     "Osmanthus"
+    ],
+    "middle": [
+     "Freesia",
+     "Orchid",
+     "Jasmine",
+     "Rose"
+    ],
+    "base": [
+     "Patchouli",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "versace-eros",
+   "name": "Eros",
+   "brand": "Versace",
+   "country": "Italy",
+   "year": "2012",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "aromatic",
+    "vanilla",
+    "fresh spicy",
+    "green"
+   ],
+   "notes": {
+    "top": [
+     "Mint",
+     "Green apple",
+     "Lemon"
+    ],
+    "middle": [
+     "Tonka bean",
+     "Ambroxan",
+     "Geranium"
+    ],
+    "base": [
+     "Madagascar vanilla",
+     "Virginian cedar",
+     "Atlas cedar",
+     "Vetiver",
+     "Oakmoss"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.4
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "versace-dylan-blue",
+   "name": "Dylan Blue",
+   "brand": "Versace",
+   "country": "Italy",
+   "year": "2016",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 95.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "citrus",
+    "aromatic",
+    "amber",
+    "fresh spicy"
+   ],
+   "notes": {
+    "top": [
+     "Calabrian bergamot",
+     "Grapefruit",
+     "Fig leaves",
+     "Water notes"
+    ],
+    "middle": [
+     "Violet leaf",
+     "Papyrus",
+     "Patchouli",
+     "Black pepper",
+     "Ambroxan"
+    ],
+    "base": [
+     "Mineral notes",
+     "Incense",
+     "Tonka bean",
+     "Saffron",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.5
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "versace-bright-crystal",
+   "name": "Bright Crystal",
+   "brand": "Versace",
+   "country": "Italy",
+   "year": "2006",
+   "gender": "for women",
+   "oilType": "Eau de Toilette",
+   "price": 85.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "floral",
+    "fruity",
+    "fresh",
+    "aquatic"
+   ],
+   "notes": {
+    "top": [
+     "Pomegranate",
+     "Yuzu",
+     "Water notes"
+    ],
+    "middle": [
+     "Peony",
+     "Magnolia",
+     "Lotus"
+    ],
+    "base": [
+     "Musk",
+     "Mahogany",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.4
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "paco-rabanne-invictus",
+   "name": "Invictus",
+   "brand": "Paco Rabanne",
+   "country": "Spain",
+   "year": "2013",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 95.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fresh",
+    "aquatic",
+    "citrus",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Sea notes",
+     "Grapefruit",
+     "Mandarin"
+    ],
+    "middle": [
+     "Bay leaf",
+     "Jasmine"
+    ],
+    "base": [
+     "Ambergris",
+     "Guaiac wood",
+     "Oakmoss",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "paco-rabanne-1-million",
+   "name": "1 Million",
+   "brand": "Paco Rabanne",
+   "country": "Spain",
+   "year": "2008",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 95.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "sweet",
+    "warm spicy",
+    "leather",
+    "amber"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Mint",
+     "Blood mandarin"
+    ],
+    "middle": [
+     "Rose",
+     "Cinnamon",
+     "Spicy notes"
+    ],
+    "base": [
+     "Leather",
+     "Amber",
+     "Woody notes",
+     "Indian patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "paco-rabanne-lady-million",
+   "name": "Lady Million",
+   "brand": "Paco Rabanne",
+   "country": "Spain",
+   "year": "2010",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 105.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "honey",
+    "white floral",
+    "sweet",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Raspberry",
+     "Neroli",
+     "Amalfi lemon"
+    ],
+    "middle": [
+     "Gardenia",
+     "Jasmine",
+     "Orange blossom"
+    ],
+    "base": [
+     "Honey",
+     "Patchouli",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "carolina-herrera-good-girl",
+   "name": "Good Girl",
+   "brand": "Carolina Herrera",
+   "country": "Spain",
+   "year": "2016",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "sweet",
+    "tuberose",
+    "cacao",
+    "almond"
+   ],
+   "notes": {
+    "top": [
+     "Almond",
+     "Coffee",
+     "Bergamot",
+     "Lemon"
+    ],
+    "middle": [
+     "Tuberose",
+     "Jasmine sambac",
+     "Orange blossom",
+     "Bulgarian rose",
+     "Orris"
+    ],
+    "base": [
+     "Tonka bean",
+     "Cacao",
+     "Vanilla",
+     "Praline",
+     "Sandalwood",
+     "Musk",
+     "Amber",
+     "Cashmere wood",
+     "Cinnamon",
+     "Patchouli",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "carolina-herrera-bad-boy",
+   "name": "Bad Boy",
+   "brand": "Carolina Herrera",
+   "country": "Spain",
+   "year": "2019",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 105.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "warm spicy",
+    "sweet",
+    "cacao",
+    "amber"
+   ],
+   "notes": {
+    "top": [
+     "Black pepper",
+     "White pepper",
+     "Bergamot"
+    ],
+    "middle": [
+     "Sage",
+     "Cedar"
+    ],
+    "base": [
+     "Tonka bean",
+     "Cacao",
+     "Amberwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "azzaro-wanted-by-night",
+   "name": "Wanted by Night",
+   "brand": "Azzaro",
+   "country": "France",
+   "year": "2018",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 90.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "warm spicy",
+    "cinnamon",
+    "tobacco",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Cinnamon",
+     "Mandarin orange"
+    ],
+    "middle": [
+     "Red cedar",
+     "Rose"
+    ],
+    "base": [
+     "Tobacco",
+     "Cedar",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "azzaro-chrome",
+   "name": "Chrome",
+   "brand": "Azzaro",
+   "country": "France",
+   "year": "1996",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 70.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "aquatic",
+    "aromatic",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Lemon",
+     "Rosemary",
+     "Pineapple",
+     "Neroli",
+     "Bergamot"
+    ],
+    "middle": [
+     "Cyclamen",
+     "Coriander",
+     "Jasmine",
+     "Oakmoss"
+    ],
+    "base": [
+     "White musk",
+     "Cardamom",
+     "Tonka bean",
+     "Brazilian rosewood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.4
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "hugo-boss-boss-bottled",
+   "name": "Boss Bottled",
+   "brand": "Hugo Boss",
+   "country": "Germany",
+   "year": "1998",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 90.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "fruity",
+    "woody",
+    "warm spicy",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Apple",
+     "Plum",
+     "Lemon",
+     "Bergamot",
+     "Oakmoss",
+     "Geranium"
+    ],
+    "middle": [
+     "Cinnamon",
+     "Mahogany",
+     "Carnation"
+    ],
+    "base": [
+     "Vanilla",
+     "Sandalwood",
+     "Cedar",
+     "Vetiver",
+     "Olive tree"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "prada-prada-l-homme",
+   "name": "Prada L'Homme",
+   "brand": "Prada",
+   "country": "Italy",
+   "year": "2016",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 105.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "iris",
+    "powdery",
+    "aromatic",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Neroli",
+     "Black pepper",
+     "Cardamom",
+     "Carrot seeds"
+    ],
+    "middle": [
+     "Iris",
+     "Violet",
+     "Geranium",
+     "Mate"
+    ],
+    "base": [
+     "Amber",
+     "Patchouli",
+     "Cedar",
+     "Sandalwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 9.0
+  },
+  {
+   "id": "prada-luna-rossa-carbon",
+   "name": "Luna Rossa Carbon",
+   "brand": "Prada",
+   "country": "Italy",
+   "year": "2017",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "aromatic",
+    "fresh spicy",
+    "metallic",
+    "lavender"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Pepper"
+    ],
+    "middle": [
+     "Lavender",
+     "Water notes",
+     "Metallic notes"
+    ],
+    "base": [
+     "Ambroxan",
+     "Patchouli",
+     "Dry wood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.8
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "prada-paradoxe",
+   "name": "Paradoxe",
+   "brand": "Prada",
+   "country": "Italy",
+   "year": "2022",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 140.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "amber",
+    "floral",
+    "musky",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Bergamot",
+     "Mandarin"
+    ],
+    "middle": [
+     "Neroli",
+     "Jasmine"
+    ],
+    "base": [
+     "Amber",
+     "White musk",
+     "Bourbon vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.4
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "gucci-gucci-guilty-pour-homme",
+   "name": "Gucci Guilty Pour Homme",
+   "brand": "Gucci",
+   "country": "Italy",
+   "year": "2011",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "aromatic",
+    "citrus",
+    "fresh spicy",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Lavender",
+     "Lemon"
+    ],
+    "middle": [
+     "Orange blossom",
+     "Neroli"
+    ],
+    "base": [
+     "Patchouli",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.5
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "gucci-bloom",
+   "name": "Bloom",
+   "brand": "Gucci",
+   "country": "Italy",
+   "year": "2017",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 135.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "white floral",
+    "tuberose",
+    "floral",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Rangoon creeper"
+    ],
+    "middle": [
+     "Jasmine",
+     "Tuberose"
+    ],
+    "base": [
+     "Orris"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.5
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "valentino-valentino-uomo-born-in-roma",
+   "name": "Valentino Uomo Born in Roma",
+   "brand": "Valentino",
+   "country": "Italy",
+   "year": "2019",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 110.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "aromatic",
+    "woody",
+    "salty",
+    "fresh spicy"
+   ],
+   "notes": {
+    "top": [
+     "Mineral notes",
+     "Violet leaf"
+    ],
+    "middle": [
+     "Ginger",
+     "Sage"
+    ],
+    "base": [
+     "Vetiver",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.5
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "valentino-born-in-roma-donna",
+   "name": "Born in Roma Donna",
+   "brand": "Valentino",
+   "country": "Italy",
+   "year": "2019",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "vanilla",
+    "sweet",
+    "floral",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Black currant",
+     "Bergamot",
+     "Pink pepper"
+    ],
+    "middle": [
+     "Jasmine",
+     "Jasmine tea"
+    ],
+    "base": [
+     "Bourbon vanilla",
+     "Cashmeran",
+     "Guaiac wood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "guerlain-l-homme-ideal",
+   "name": "L'Homme Ideal",
+   "brand": "Guerlain",
+   "country": "France",
+   "year": "2014",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "almond",
+    "citrus",
+    "aromatic",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Almond",
+     "Citruses",
+     "Rosemary"
+    ],
+    "middle": [
+     "Tonka bean",
+     "Rose",
+     "Vetiver"
+    ],
+    "base": [
+     "Leather",
+     "Cedar",
+     "Vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "guerlain-shalimar",
+   "name": "Shalimar",
+   "brand": "Guerlain",
+   "country": "France",
+   "year": "1925",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "vanilla",
+    "amber",
+    "citrus",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Lemon",
+     "Mandarin"
+    ],
+    "middle": [
+     "Iris",
+     "Jasmine",
+     "Rose"
+    ],
+    "base": [
+     "Vanilla",
+     "Incense",
+     "Opoponax",
+     "Tonka bean"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "lancome-la-vie-est-belle",
+   "name": "La Vie Est Belle",
+   "brand": "Lancome",
+   "country": "France",
+   "year": "2012",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "sweet",
+    "vanilla",
+    "fruity",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Black currant",
+     "Pear"
+    ],
+    "middle": [
+     "Iris",
+     "Jasmine",
+     "Orange blossom"
+    ],
+    "base": [
+     "Praline",
+     "Vanilla",
+     "Patchouli",
+     "Tonka bean"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "lancome-idole",
+   "name": "Idole",
+   "brand": "Lancome",
+   "country": "France",
+   "year": "2019",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 115.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "rose",
+    "musky",
+    "fresh",
+    "white floral"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Bergamot",
+     "Pink pepper"
+    ],
+    "middle": [
+     "Rose",
+     "Jasmine"
+    ],
+    "base": [
+     "White musk",
+     "Vanilla",
+     "Patchouli"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "yves-saint-laurent-kouros",
+   "name": "Kouros",
+   "brand": "Yves Saint Laurent",
+   "country": "France",
+   "year": "1981",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 95.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "animalic",
+    "aromatic",
+    "honey",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Aldehydes",
+     "Artemisia",
+     "Coriander",
+     "Bergamot",
+     "Clary sage"
+    ],
+    "middle": [
+     "Carnation",
+     "Cinnamon",
+     "Patchouli",
+     "Orris",
+     "Jasmine",
+     "Geranium"
+    ],
+    "base": [
+     "Leather",
+     "Honey",
+     "Civet",
+     "Musk",
+     "Incense",
+     "Vanilla",
+     "Tonka bean"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 3.0
+  },
+  {
+   "id": "lalique-encre-noire",
+   "name": "Encre Noire",
+   "brand": "Lalique",
+   "country": "France",
+   "year": "2006",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 60.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "woody",
+    "earthy",
+    "smoky",
+    "green"
+   ],
+   "notes": {
+    "top": [
+     "Cypress"
+    ],
+    "middle": [
+     "Vetiver"
+    ],
+    "base": [
+     "Cashmere wood",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "cartier-declaration",
+   "name": "Declaration",
+   "brand": "Cartier",
+   "country": "France",
+   "year": "1998",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 105.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "warm spicy",
+    "woody",
+    "citrus",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Orange",
+     "Bitter orange",
+     "Bergamot",
+     "Artemisia",
+     "Caraway",
+     "Cardamom",
+     "Coriander"
+    ],
+    "middle": [
+     "Cedar",
+     "Neroli",
+     "Pepper",
+     "Juniper",
+     "Cumin"
+    ],
+    "base": [
+     "Vetiver",
+     "Leather",
+     "Oakmoss",
+     "Iris",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.4
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "cartier-pasha-de-cartier-edition-noire",
+   "name": "Pasha de Cartier Edition Noire",
+   "brand": "Cartier",
+   "country": "France",
+   "year": "2013",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 110.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "woody",
+    "amber",
+    "warm spicy",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Mandarin",
+     "Petitgrain"
+    ],
+    "middle": [
+     "Woody notes",
+     "Clove",
+     "Cinnamon"
+    ],
+    "base": [
+     "Amber",
+     "Musk",
+     "Tonka bean",
+     "Leather"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "hermes-twilly-d-hermes",
+   "name": "Twilly d'Hermes",
+   "brand": "Hermes",
+   "country": "France",
+   "year": "2017",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "ginger",
+    "tuberose",
+    "sandalwood",
+    "fresh spicy"
+   ],
+   "notes": {
+    "top": [
+     "Ginger"
+    ],
+    "middle": [
+     "Tuberose"
+    ],
+    "base": [
+     "Sandalwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "escentric-molecules-molecule-01",
+   "name": "Molecule 01",
+   "brand": "Escentric Molecules",
+   "country": "Germany",
+   "year": "2006",
+   "gender": "for women and men",
+   "oilType": "Eau de Toilette",
+   "price": 135.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "woody",
+    "musky",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Iso E Super"
+    ],
+    "middle": [
+     "Iso E Super"
+    ],
+    "base": [
+     "Iso E Super"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "le-labo-santal-33",
+   "name": "Santal 33",
+   "brand": "Le Labo",
+   "country": "USA",
+   "year": "2011",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 330.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "woody",
+    "leather",
+    "smoky",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Violet",
+     "Cardamom"
+    ],
+    "middle": [
+     "Iris",
+     "Ambrox",
+     "Australian sandalwood"
+    ],
+    "base": [
+     "Cedar",
+     "Leather",
+     "Papyrus"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.4
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.7
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "le-labo-another-13",
+   "name": "Another 13",
+   "brand": "Le Labo",
+   "country": "USA",
+   "year": "2010",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 330.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "musky",
+    "woody",
+    "amber",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Apple"
+    ],
+    "middle": [
+     "Ambrette",
+     "Ambroxan",
+     "Jasmine",
+     "Moss"
+    ],
+    "base": [
+     "Musk",
+     "Ambroxan"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "byredo-bal-d-afrique",
+   "name": "Bal d'Afrique",
+   "brand": "Byredo",
+   "country": "Sweden",
+   "year": "2009",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 285.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "woody",
+    "musky",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "African marigold",
+     "Bergamot",
+     "Lemon",
+     "Neroli",
+     "Buchu"
+    ],
+    "middle": [
+     "Violet",
+     "Cyclamen",
+     "Jasmine"
+    ],
+    "base": [
+     "Vetiver",
+     "Musk",
+     "Moroccan cedar",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "byredo-gypsy-water",
+   "name": "Gypsy Water",
+   "brand": "Byredo",
+   "country": "Sweden",
+   "year": "2008",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 285.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "woody",
+    "citrus",
+    "aromatic",
+    "vanilla"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Lemon",
+     "Pepper",
+     "Juniper berries"
+    ],
+    "middle": [
+     "Incense",
+     "Pine needles",
+     "Orris"
+    ],
+    "base": [
+     "Amber",
+     "Vanilla",
+     "Sandalwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "byredo-mojave-ghost",
+   "name": "Mojave Ghost",
+   "brand": "Byredo",
+   "country": "Sweden",
+   "year": "2014",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 285.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "woody",
+    "floral",
+    "musky",
+    "powdery"
+   ],
+   "notes": {
+    "top": [
+     "Ambrette",
+     "Sapodilla"
+    ],
+    "middle": [
+     "Magnolia",
+     "Violet",
+     "Sandalwood"
+    ],
+    "base": [
+     "Cedar",
+     "Ambergris",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "jo-malone-wood-sage-sea-salt",
+   "name": "Wood Sage & Sea Salt",
+   "brand": "Jo Malone",
+   "country": "United Kingdom",
+   "year": "2014",
+   "gender": "for women and men",
+   "oilType": "Cologne",
+   "price": 155.0,
+   "longevity": "weak",
+   "sillage": "soft",
+   "mainAccords": [
+    "salty",
+    "aromatic",
+    "woody",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Ambrette"
+    ],
+    "middle": [
+     "Sea salt"
+    ],
+    "base": [
+     "Sage"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.4
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "jo-malone-english-pear-freesia",
+   "name": "English Pear & Freesia",
+   "brand": "Jo Malone",
+   "country": "United Kingdom",
+   "year": "2010",
+   "gender": "for women",
+   "oilType": "Cologne",
+   "price": 155.0,
+   "longevity": "moderate",
+   "sillage": "soft",
+   "mainAccords": [
+    "fruity",
+    "white floral",
+    "fresh",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Pear",
+     "Melon"
+    ],
+    "middle": [
+     "Freesia",
+     "Rose"
+    ],
+    "base": [
+     "Patchouli",
+     "Rhubarb",
+     "Amber",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "creed-aventus-for-her",
+   "name": "Aventus for Her",
+   "brand": "Creed",
+   "country": "France",
+   "year": "2016",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 445.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "fruity",
+    "rose",
+    "musky",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Green apple",
+     "Bergamot",
+     "Pink pepper",
+     "Lemon"
+    ],
+    "middle": [
+     "Rose",
+     "Styrax",
+     "Sandalwood",
+     "Lilac"
+    ],
+    "base": [
+     "Musk",
+     "Peach",
+     "Patchouli",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.9
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "creed-viking",
+   "name": "Viking",
+   "brand": "Creed",
+   "country": "France",
+   "year": "2017",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 445.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fresh spicy",
+    "aromatic",
+    "rose",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Lemon",
+     "Pink pepper"
+    ],
+    "middle": [
+     "Mint",
+     "Bulgarian rose",
+     "Pepper"
+    ],
+    "base": [
+     "Vetiver",
+     "Patchouli",
+     "Sandalwood",
+     "Lavender"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "armaf-club-de-nuit-intense-man",
+   "name": "Club de Nuit Intense Man",
+   "brand": "Armaf",
+   "country": "United Arab Emirates",
+   "year": "2015",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 35.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "fruity",
+    "smoky",
+    "woody",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Lemon",
+     "Pineapple",
+     "Bergamot",
+     "Black currant",
+     "Apple"
+    ],
+    "middle": [
+     "Birch",
+     "Jasmine",
+     "Rose"
+    ],
+    "base": [
+     "Musk",
+     "Ambergris",
+     "Patchouli",
+     "Vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.8
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "lattafa-khamrah",
+   "name": "Khamrah",
+   "brand": "Lattafa",
+   "country": "United Arab Emirates",
+   "year": "2022",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 35.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "sweet",
+    "warm spicy",
+    "vanilla",
+    "cinnamon"
+   ],
+   "notes": {
+    "top": [
+     "Cinnamon",
+     "Nutmeg",
+     "Bergamot"
+    ],
+    "middle": [
+     "Dates",
+     "Praline",
+     "Tuberose",
+     "Mahonial"
+    ],
+    "base": [
+     "Vanilla",
+     "Tonka bean",
+     "Amberwood",
+     "Myrrh",
+     "Benzoin",
+     "Akigalawood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "lattafa-asad",
+   "name": "Asad",
+   "brand": "Lattafa",
+   "country": "United Arab Emirates",
+   "year": "2021",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 30.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "warm spicy",
+    "amber",
+    "tobacco",
+    "vanilla"
+   ],
+   "notes": {
+    "top": [
+     "Black pepper",
+     "Pineapple",
+     "Tobacco"
+    ],
+    "middle": [
+     "Coffee",
+     "Patchouli",
+     "Iris"
+    ],
+    "base": [
+     "Vanilla",
+     "Amber",
+     "Dry wood",
+     "Benzoin",
+     "Labdanum"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "nishane-hacivat",
+   "name": "Hacivat",
+   "brand": "Nishane",
+   "country": "Turkey",
+   "year": "2017",
+   "gender": "for women and men",
+   "oilType": "Extrait de Parfum",
+   "price": 230.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "fruity",
+    "woody",
+    "chypre",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Pineapple",
+     "Grapefruit",
+     "Bergamot"
+    ],
+    "middle": [
+     "Cedar",
+     "Patchouli",
+     "Jasmine"
+    ],
+    "base": [
+     "Oakmoss",
+     "Woody notes",
+     "Clearwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "nishane-ani",
+   "name": "Ani",
+   "brand": "Nishane",
+   "country": "Turkey",
+   "year": "2019",
+   "gender": "for women and men",
+   "oilType": "Extrait de Parfum",
+   "price": 230.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "vanilla",
+    "warm spicy",
+    "sweet",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Ginger",
+     "Bergamot",
+     "Pink pepper",
+     "Cardamom"
+    ],
+    "middle": [
+     "Black currant",
+     "Turkish rose",
+     "Cassis"
+    ],
+    "base": [
+     "Vanilla",
+     "Benzoin",
+     "Sandalwood",
+     "Ambergris",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "marc-antoine-barrois-ganymede",
+   "name": "Ganymede",
+   "brand": "Marc-Antoine Barrois",
+   "country": "France",
+   "year": "2019",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 260.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "mineral",
+    "leather",
+    "woody",
+    "fresh spicy"
+   ],
+   "notes": {
+    "top": [
+     "Mandarin",
+     "Violet"
+    ],
+    "middle": [
+     "Saffron",
+     "Osmanthus",
+     "Immortelle"
+    ],
+    "base": [
+     "Akigalawood",
+     "Suede"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "dior-bois-d-argent",
+   "name": "Bois d'Argent",
+   "brand": "Dior",
+   "country": "France",
+   "year": "2004",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 260.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "iris",
+    "honey",
+    "woody",
+    "leather"
+   ],
+   "notes": {
+    "top": [
+     "Iris",
+     "Myrrh"
+    ],
+    "middle": [
+     "Incense",
+     "Honey"
+    ],
+    "base": [
+     "Patchouli",
+     "Leather",
+     "Musk",
+     "Vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "tom-ford-grey-vetiver",
+   "name": "Grey Vetiver",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2009",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 160.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "woody",
+    "earthy",
+    "citrus",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Grapefruit",
+     "Sage",
+     "Orange blossom"
+    ],
+    "middle": [
+     "Nutmeg",
+     "Orris",
+     "Pimento"
+    ],
+    "base": [
+     "Vetiver",
+     "Woody notes",
+     "Amber",
+     "Oakmoss"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "tom-ford-noir-extreme",
+   "name": "Noir Extreme",
+   "brand": "Tom Ford",
+   "country": "USA",
+   "year": "2015",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 160.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "warm spicy",
+    "vanilla",
+    "sweet",
+    "amber"
+   ],
+   "notes": {
+    "top": [
+     "Cardamom",
+     "Nutmeg",
+     "Mandarin",
+     "Saffron"
+    ],
+    "middle": [
+     "Kulfi",
+     "Rose",
+     "Orange blossom",
+     "Jasmine"
+    ],
+    "base": [
+     "Vanilla",
+     "Sandalwood",
+     "Amber",
+     "Woody notes"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "dior-dior-homme-2020",
+   "name": "Dior Homme 2020",
+   "brand": "Dior",
+   "country": "France",
+   "year": "2020",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 120.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "woody",
+    "musky",
+    "iris",
+    "earthy"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot",
+     "Pink pepper",
+     "Elemi"
+    ],
+    "middle": [
+     "Atlas cedar",
+     "Vetiver",
+     "Iris"
+    ],
+    "base": [
+     "Cashmere wood",
+     "Patchouli",
+     "White musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 0.6
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.5
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "dior-eau-sauvage",
+   "name": "Eau Sauvage",
+   "brand": "Dior",
+   "country": "France",
+   "year": "1966",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 110.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "aromatic",
+    "fresh",
+    "herbal"
+   ],
+   "notes": {
+    "top": [
+     "Lemon",
+     "Basil",
+     "Rosemary",
+     "Bergamot"
+    ],
+    "middle": [
+     "Jasmine",
+     "Coriander",
+     "Carnation",
+     "Rose",
+     "Orris"
+    ],
+    "base": [
+     "Vetiver",
+     "Oakmoss",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.4
+    },
+    {
+     "name": "Winter",
+     "score": 0.2
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "calvin-klein-ck-one",
+   "name": "CK One",
+   "brand": "Calvin Klein",
+   "country": "USA",
+   "year": "1994",
+   "gender": "for women and men",
+   "oilType": "Eau de Toilette",
+   "price": 55.0,
+   "longevity": "weak",
+   "sillage": "soft",
+   "mainAccords": [
+    "citrus",
+    "fresh",
+    "green",
+    "aromatic"
+   ],
+   "notes": {
+    "top": [
+     "Lemon",
+     "Green notes",
+     "Bergamot",
+     "Pineapple",
+     "Mandarin",
+     "Cardamom",
+     "Papaya"
+    ],
+    "middle": [
+     "Lily of the valley",
+     "Jasmine",
+     "Violet",
+     "Nutmeg",
+     "Rose",
+     "Orris",
+     "Freesia"
+    ],
+    "base": [
+     "Green accord",
+     "Musk",
+     "Cedar",
+     "Sandalwood",
+     "Oakmoss",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "calvin-klein-eternity-for-men",
+   "name": "Eternity for Men",
+   "brand": "Calvin Klein",
+   "country": "USA",
+   "year": "1989",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 60.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "aromatic",
+    "lavender",
+    "fresh",
+    "citrus"
+   ],
+   "notes": {
+    "top": [
+     "Lavender",
+     "Lemon",
+     "Mandarin",
+     "Bergamot"
+    ],
+    "middle": [
+     "Sage",
+     "Basil",
+     "Jasmine",
+     "Juniper"
+    ],
+    "base": [
+     "Vetiver",
+     "Sandalwood",
+     "Brazilian rosewood",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.7
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.4
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "davidoff-cool-water",
+   "name": "Cool Water",
+   "brand": "Davidoff",
+   "country": "Switzerland",
+   "year": "1988",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 50.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "aquatic",
+    "aromatic",
+    "fresh",
+    "lavender"
+   ],
+   "notes": {
+    "top": [
+     "Sea water",
+     "Mint",
+     "Lavender",
+     "Green notes",
+     "Rosemary",
+     "Calone",
+     "Coriander"
+    ],
+    "middle": [
+     "Sandalwood",
+     "Neroli",
+     "Geranium",
+     "Jasmine"
+    ],
+    "base": [
+     "Musk",
+     "Oakmoss",
+     "Cedar",
+     "Tobacco",
+     "Amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.7
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "jean-paul-gaultier-le-beau",
+   "name": "Le Beau",
+   "brand": "Jean Paul Gaultier",
+   "country": "France",
+   "year": "2019",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 105.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "coconut",
+    "tonka",
+    "woody",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Bergamot"
+    ],
+    "middle": [
+     "Coconut"
+    ],
+    "base": [
+     "Tonka bean",
+     "Sandalwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.6
+    },
+    {
+     "name": "Summer",
+     "score": 1.0
+    },
+    {
+     "name": "Fall",
+     "score": 0.3
+    },
+    {
+     "name": "Winter",
+     "score": 0.1
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "giorgio-armani-stronger-with-you",
+   "name": "Stronger With You",
+   "brand": "Giorgio Armani",
+   "country": "Italy",
+   "year": "2017",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 100.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "sweet",
+    "vanilla",
+    "warm spicy",
+    "chestnut"
+   ],
+   "notes": {
+    "top": [
+     "Pink pepper",
+     "Cardamom",
+     "Violet leaf"
+    ],
+    "middle": [
+     "Sage",
+     "Melon",
+     "Pineapple",
+     "Lavender"
+    ],
+    "base": [
+     "Chestnut",
+     "Vanilla",
+     "Amberwood",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "giorgio-armani-code-absolu",
+   "name": "Code Absolu",
+   "brand": "Giorgio Armani",
+   "country": "Italy",
+   "year": "2019",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 125.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "sweet",
+    "vanilla",
+    "fruity",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Green mandarin",
+     "Apple"
+    ],
+    "middle": [
+     "Orange blossom",
+     "Nutmeg"
+    ],
+    "base": [
+     "Tonka bean",
+     "Suede",
+     "Vanilla"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "narciso-rodriguez-narciso-rodriguez-for-her",
+   "name": "Narciso Rodriguez for Her",
+   "brand": "Narciso Rodriguez",
+   "country": "France",
+   "year": "2003",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 130.0,
+   "longevity": "long lasting",
+   "sillage": "moderate",
+   "mainAccords": [
+    "musky",
+    "rose",
+    "powdery",
+    "woody"
+   ],
+   "notes": {
+    "top": [
+     "Rose",
+     "Peach"
+    ],
+    "middle": [
+     "Musk",
+     "Amber"
+    ],
+    "base": [
+     "Patchouli",
+     "Vanilla",
+     "Vetiver"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.5
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 0.6
+    }
+   ],
+   "blindBuyScore": 8.0
+  },
+  {
+   "id": "mugler-alien",
+   "name": "Alien",
+   "brand": "Mugler",
+   "country": "France",
+   "year": "2005",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 140.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "white floral",
+    "amber",
+    "woody",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Jasmine"
+    ],
+    "middle": [
+     "Cashmeran"
+    ],
+    "base": [
+     "White amber"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.5
+    },
+    {
+     "name": "Summer",
+     "score": 0.3
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 0.8
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "mugler-a-men",
+   "name": "A*Men",
+   "brand": "Mugler",
+   "country": "France",
+   "year": "1996",
+   "gender": "for men",
+   "oilType": "Eau de Toilette",
+   "price": 85.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "coffee",
+    "lavender",
+    "patchouli",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Lavender",
+     "Coriander",
+     "Mint",
+     "Bergamot"
+    ],
+    "middle": [
+     "Patchouli",
+     "Honey",
+     "Jasmine",
+     "Cedar"
+    ],
+    "base": [
+     "Coffee",
+     "Caramel",
+     "Tonka bean",
+     "Vanilla",
+     "Tar",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.7
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "frederic-malle-portrait-of-a-lady",
+   "name": "Portrait of a Lady",
+   "brand": "Frederic Malle",
+   "country": "France",
+   "year": "2010",
+   "gender": "for women",
+   "oilType": "Eau de Parfum",
+   "price": 380.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "rose",
+    "patchouli",
+    "incense",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Rose",
+     "Raspberry",
+     "Black currant",
+     "Cinnamon",
+     "Clove"
+    ],
+    "middle": [
+     "Patchouli",
+     "Incense",
+     "Sandalwood"
+    ],
+    "base": [
+     "Benzoin",
+     "Amber",
+     "Musk"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.4
+    },
+    {
+     "name": "Summer",
+     "score": 0.2
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 0.9
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "frederic-malle-musc-ravageur",
+   "name": "Musc Ravageur",
+   "brand": "Frederic Malle",
+   "country": "France",
+   "year": "2000",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 330.0,
+   "longevity": "very long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "vanilla",
+    "amber",
+    "musky",
+    "warm spicy"
+   ],
+   "notes": {
+    "top": [
+     "Lavender",
+     "Bergamot",
+     "Tangerine"
+    ],
+    "middle": [
+     "Cinnamon",
+     "Clove"
+    ],
+    "base": [
+     "Musk",
+     "Vanilla",
+     "Amber",
+     "Sandalwood",
+     "Guaiac wood",
+     "Tonka bean"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 6.0
+  },
+  {
+   "id": "parfums-de-marly-herod",
+   "name": "Herod",
+   "brand": "Parfums de Marly",
+   "country": "France",
+   "year": "2012",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 250.0,
+   "longevity": "long lasting",
+   "sillage": "strong",
+   "mainAccords": [
+    "tobacco",
+    "vanilla",
+    "warm spicy",
+    "sweet"
+   ],
+   "notes": {
+    "top": [
+     "Cinnamon",
+     "Pepper"
+    ],
+    "middle": [
+     "Tobacco leaf",
+     "Osmanthus",
+     "Incense",
+     "Labdanum"
+    ],
+    "base": [
+     "Vanilla",
+     "Iso E Super",
+     "Cypriol",
+     "Musk",
+     "Cedar"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.2
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.9
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 7.0
+  },
+  {
+   "id": "louis-vuitton-ombre-nomade",
+   "name": "Ombre Nomade",
+   "brand": "Louis Vuitton",
+   "country": "France",
+   "year": "2018",
+   "gender": "for women and men",
+   "oilType": "Eau de Parfum",
+   "price": 430.0,
+   "longevity": "very long lasting",
+   "sillage": "enormous",
+   "mainAccords": [
+    "oud",
+    "rose",
+    "smoky",
+    "amber"
+   ],
+   "notes": {
+    "top": [
+     "Raspberry"
+    ],
+    "middle": [
+     "Oud",
+     "Benzoin",
+     "Incense",
+     "Rose",
+     "Geranium"
+    ],
+    "base": [
+     "Birch",
+     "Saffron",
+     "Amberwood"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.3
+    },
+    {
+     "name": "Summer",
+     "score": 0.1
+    },
+    {
+     "name": "Fall",
+     "score": 0.8
+    },
+    {
+     "name": "Winter",
+     "score": 1.0
+    }
+   ],
+   "blindBuyScore": 5.0
+  },
+  {
+   "id": "louis-vuitton-imagination",
+   "name": "Imagination",
+   "brand": "Louis Vuitton",
+   "country": "France",
+   "year": "2021",
+   "gender": "for men",
+   "oilType": "Eau de Parfum",
+   "price": 330.0,
+   "longevity": "moderate",
+   "sillage": "moderate",
+   "mainAccords": [
+    "citrus",
+    "tea",
+    "ginger",
+    "fresh"
+   ],
+   "notes": {
+    "top": [
+     "Citron",
+     "Calabrian bergamot",
+     "Sicilian orange"
+    ],
+    "middle": [
+     "Ginger",
+     "Ceylon cinnamon",
+     "Nigerian ginger"
+    ],
+    "base": [
+     "Black tea",
+     "Ambroxan",
+     "Guaiac wood",
+     "Olibanum"
+    ]
+   },
+   "seasonRanking": [
+    {
+     "name": "Spring",
+     "score": 0.8
+    },
+    {
+     "name": "Summer",
+     "score": 0.9
+    },
+    {
+     "name": "Fall",
+     "score": 0.6
+    },
+    {
+     "name": "Winter",
+     "score": 0.3
+    }
+   ],
+   "blindBuyScore": 8.0
+  }
+ ]
+}

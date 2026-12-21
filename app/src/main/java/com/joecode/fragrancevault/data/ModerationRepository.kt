@@ -1,5 +1,6 @@
 package com.joecode.fragrancevault.data
 
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
@@ -102,5 +103,47 @@ class ModerationRepository(private val db: FirebaseFirestore) {
 
     suspend fun revokeAdmin(uid: String) {
         db.collection("admins").document(uid).delete().await()
+    }
+
+    /** True once someone has claimed the owner role, after which only super admins can grant access. */
+    suspend fun ownerClaimed(): Boolean = db.collection("meta").document("owner").get().await().exists()
+
+    /**
+     * Makes the signed-in account the first super admin of a new database.
+     * Security rules only allow this while meta/owner doesn't exist, and the
+     * admin record and meta/owner are written in one batch.
+     */
+    suspend fun claimOwnership(uid: String, email: String?) {
+        val batch = db.batch()
+        batch.set(
+            db.collection("admins").document(uid),
+            mapOf("superAdmin" to true, "email" to email?.lowercase(), "grantedAt" to FieldValue.serverTimestamp(), "grantedBy" to uid),
+        )
+        batch.set(db.collection("meta").document("owner"), mapOf("uid" to uid, "claimedAt" to FieldValue.serverTimestamp()))
+        batch.commit().await()
+    }
+
+    /** Closes the owner claim on a database that already had super admins before it existed. */
+    suspend fun closeOwnerClaim(uid: String) {
+        if (!ownerClaimed()) {
+            db.collection("meta").document("owner").set(mapOf("uid" to uid, "claimedAt" to FieldValue.serverTimestamp())).await()
+        }
+    }
+
+    /**
+     * Adds catalogue entries that aren't there yet, matched by house and name,
+     * so it can run again safely. Returns how many were added.
+     */
+    suspend fun importCatalogue(entries: List<Fragrance>, existing: List<Fragrance>): Int {
+        val known = existing.map { it.dedupeKey }.toHashSet()
+        val fresh = entries.filter { it.dedupeKey !in known }
+        fresh.chunked(400).forEach { chunk ->
+            val batch = db.batch()
+            chunk.forEach { f ->
+                batch.set(db.collection("fragrances").document(f.id), f.toMap() + ("source" to "starter"))
+            }
+            batch.commit().await()
+        }
+        return fresh.size
     }
 }

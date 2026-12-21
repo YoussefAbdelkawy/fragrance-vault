@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.joecode.fragrancevault.data.AdminEntry
 import com.joecode.fragrancevault.data.CatalogRepository
 import com.joecode.fragrancevault.data.ModerationRepository
+import com.joecode.fragrancevault.data.parseStarterCatalogue
 import com.joecode.fragrancevault.data.ModerationRepository.GrantResult
 import com.joecode.fragrancevault.data.PendingSubmission
 import com.joecode.fragrancevault.ui.submit.FragranceFormState
@@ -15,7 +16,14 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
-class AdminViewModel(private val uid: String, private val moderation: ModerationRepository) : ViewModel() {
+class AdminViewModel(
+    private val uid: String,
+    private val moderation: ModerationRepository,
+    private val catalog: CatalogRepository,
+) : ViewModel() {
+    var importing by mutableStateOf(false)
+        private set
+
     var me by mutableStateOf<AdminEntry?>(null)
         private set
     var checked by mutableStateOf(false)
@@ -37,7 +45,10 @@ class AdminViewModel(private val uid: String, private val moderation: Moderation
             checked = true
             if (me != null) {
                 pending = moderation.pending()
-                if (me?.superAdmin == true) admins = moderation.admins()
+                if (me?.superAdmin == true) {
+                    admins = moderation.admins()
+                    runCatching { moderation.closeOwnerClaim(uid) }
+                }
             }
         } catch (e: Exception) {
             checked = true
@@ -57,6 +68,21 @@ class AdminViewModel(private val uid: String, private val moderation: Moderation
             admins = moderation.admins()
         } catch (e: Exception) {
             _messages.emit("Couldn't grant admin access.")
+        }
+    }
+
+    /** Adds the bundled starter catalogue, skipping fragrances that already exist. */
+    fun importStarter(json: String) = viewModelScope.launch {
+        if (importing) return@launch
+        importing = true
+        try {
+            val added = moderation.importCatalogue(parseStarterCatalogue(json), catalog.load(force = true))
+            catalog.load(force = true)
+            _messages.emit(if (added == 0) "The catalogue already has every starter fragrance." else "Added $added fragrances to the catalogue.")
+        } catch (e: Exception) {
+            _messages.emit("Couldn't import the starter catalogue. Check your connection and try again.")
+        } finally {
+            importing = false
         }
     }
 

@@ -60,6 +60,9 @@ fun ProfileScreen(user: AppUser, viewModel: ProfileViewModel, onOpenAdmin: () ->
         user = user,
         state = state,
         isAdmin = viewModel.isAdmin,
+        canClaimOwner = viewModel.canClaimOwner,
+        claimError = viewModel.claimError,
+        onClaimOwner = viewModel::claimOwner,
         onCreateAccount = { showLink = true },
         onOpenAdmin = onOpenAdmin,
         onSignOut = { if (user.isGuest) confirmGuestSignOut = true else viewModel.signOut() },
@@ -94,6 +97,9 @@ fun ProfileContent(
     state: ProfileState,
     isAdmin: Boolean,
     onCreateAccount: () -> Unit,
+    canClaimOwner: Boolean = false,
+    claimError: String? = null,
+    onClaimOwner: () -> Unit = {},
     onOpenAdmin: () -> Unit,
     onSignOut: () -> Unit,
 ) {
@@ -171,6 +177,24 @@ fun ProfileContent(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pair.forEach { BadgeCard(it, Modifier.weight(1f)) }
                 if (pair.size == 1) Box(Modifier.weight(1f))
+            }
+        }
+
+        if (canClaimOwner) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                shape = MaterialTheme.shapes.large,
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Set up as owner", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Nobody runs this catalogue yet. As owner you can import the starter catalogue, review submissions and choose other admins. Only the first account to do this becomes owner.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (claimError != null) Text(claimError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = onClaimOwner) { Text("Make me the owner") }
+                }
             }
         }
 
