@@ -203,7 +203,7 @@ fun MainShell(user: AppUser) {
                 )
             }
             composable<AdminRoute> {
-                val vm = appViewModel(key = "admin-${user.uid}") { AdminViewModel(user.uid, it.moderationRepository) }
+                val vm = appViewModel(key = "admin-${user.uid}") { AdminViewModel(user.uid, it.moderationRepository, it.catalogRepository) }
                 LaunchedEffect(Unit) { vm.refresh() }
                 AdminScreen(viewModel = vm, onReview = { nav.navigate(ReviewRoute(it.docId)) }, onBack = { nav.popBackStack() })
             }

@@ -32,9 +32,23 @@ service cloud.firestore {
     }
 
     // Admin records: admins read their own (super admins read all), super admins manage.
+    // On a new database the first signed-in account can make itself super admin,
+    // once: the same batch must create meta/owner, which then blocks further claims.
     match /admins/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isSuperAdmin());
       allow write: if isSuperAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+                    && !exists(/databases/$(database)/documents/meta/owner)
+                    && getAfter(/databases/$(database)/documents/meta/owner).data.uid == uid
+                    && request.resource.data.superAdmin == true;
+    }
+
+    // Records who claimed ownership. Created once, never changed.
+    match /meta/owner {
+      allow read: if signedIn();
+      // An existing super admin also closes the claim, which the app does the first time they open Admin.
+      allow create: if isSuperAdmin() || (signedIn() && request.resource.data.uid == request.auth.uid
+                    && getAfter(/databases/$(database)/documents/admins/$(request.auth.uid)).data.superAdmin == true);
     }
 
     // Users: own profile, shelf and wishlist. Super admins can look users up by email.

@@ -66,12 +66,32 @@ class ProfileViewModel(
     var linkError by mutableStateOf<String?>(null)
         private set
 
+    /** True on a brand-new database where nobody owns the admin tools yet. */
+    var canClaimOwner by mutableStateOf(false)
+        private set
+
     init {
         if (!user.isGuest) {
             // Admin tools live in Profile rather than the bottom bar, to keep the bar uncluttered.
             viewModelScope.launch {
                 isAdmin = runCatching { moderation.adminRecord(user.uid) != null }.getOrDefault(false)
+                canClaimOwner = !isAdmin && runCatching { !moderation.ownerClaimed() }.getOrDefault(false)
             }
+        }
+    }
+
+    var claimError by mutableStateOf<String?>(null)
+        private set
+
+    fun claimOwner() = viewModelScope.launch {
+        claimError = null
+        try {
+            moderation.claimOwnership(user.uid, user.email)
+            isAdmin = true
+            canClaimOwner = false
+        } catch (e: Exception) {
+            claimError = "Couldn't set you up as owner. Someone may have done it already."
+            canClaimOwner = runCatching { !moderation.ownerClaimed() }.getOrDefault(false)
         }
     }
 
