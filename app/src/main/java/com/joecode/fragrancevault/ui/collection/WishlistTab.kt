@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
@@ -112,7 +111,7 @@ fun WishlistTab(
                                     "Total wishlist value: ${formatPrice(total)}",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(start = 20.dp, top = 12.dp),
+                                    modifier = Modifier.padding(start = 16.dp, top = 12.dp),
                                 )
                             }
                         }
@@ -122,7 +121,7 @@ fun WishlistTab(
                             Text(
                                 "No ${filter.label.lowercase()} on your wishlist.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(20.dp),
+                                modifier = Modifier.padding(16.dp),
                             )
                         }
                     }
@@ -139,7 +138,7 @@ fun WishlistTab(
                 }
                 FloatingActionButton(
                     onClick = onAdd,
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 ) { Icon(Icons.Filled.Add, contentDescription = "Add to wishlist") }
             }
         }
@@ -177,7 +176,7 @@ private fun WishlistCard(
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).clickable(onClick = onOpen),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
     ) {
         Row(Modifier.height(IntrinsicSize.Min)) {
             Box(Modifier.width(4.dp).fillMaxHeight().background(priorityColor(item.priority)))
@@ -235,7 +234,7 @@ private fun WishlistEditSheet(item: SavedFragrance, onDismiss: () -> Unit, onSav
     var priority by remember(item.docId) { mutableStateOf(item.priority) }
     var note by remember(item.docId) { mutableStateOf(item.personalNote.orEmpty()) }
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(item.fragrance.name, style = MaterialTheme.typography.titleLarge)
             Text("Priority", style = MaterialTheme.typography.labelLarge)
             ChoiceChipRow(

@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.joecode.fragrancevault.data.AppUser
 import com.joecode.fragrancevault.data.BottleType
@@ -51,7 +52,10 @@ import java.time.ZoneId
 class ScreenshotTest {
 
     private fun shot(name: String, content: @Composable () -> Unit) {
-        captureRoboImage("build/outputs/roborazzi/$name.png") {
+        captureRoboImage(
+            filePath = "build/outputs/roborazzi/$name.png",
+            roborazziOptions = RoborazziOptions(recordOptions = RoborazziOptions.RecordOptions(resizeScale = 0.5)),
+        ) {
             FragranceVaultTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     Box(Modifier.fillMaxSize()) { content() }

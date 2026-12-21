@@ -69,7 +69,7 @@ fun ShelfTab(
                 }
                 FloatingActionButton(
                     onClick = onAdd,
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 ) { Icon(Icons.Filled.Add, contentDescription = "Add a fragrance") }
             }
         }
@@ -97,7 +97,7 @@ private fun ShelfRow(
     onOpen: (SavedFragrance) -> Unit,
     onLongPress: (SavedFragrance) -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -86,8 +85,8 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
             )
             is DetailState.Ready -> {
                 Column(
-                    Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                    Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
                     Header(s.fragrance)
                     Actions(
@@ -199,7 +198,7 @@ private fun Body(f: Fragrance) {
                 val score = seasons[season] ?: 0.0
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(season, Modifier.weight(0.3f), style = MaterialTheme.typography.bodyMedium)
-                    Row(Modifier.weight(0.7f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                    Row(Modifier.weight(0.7f).height(8.dp).clip(MaterialTheme.shapes.extraSmall).background(MaterialTheme.colorScheme.surfaceVariant)) {
                         val fraction = (score / max).toFloat().coerceIn(0f, 1f)
                         if (fraction > 0f) {
                             Row(Modifier.fillMaxWidth(fraction).height(8.dp).background(MaterialTheme.colorScheme.primary)) {}
@@ -223,7 +222,7 @@ private fun Body(f: Fragrance) {
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionLabel(title)
         content()
     }

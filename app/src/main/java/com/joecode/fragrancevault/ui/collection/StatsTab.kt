@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -123,11 +122,11 @@ private fun StatsContent(stats: CollectionStats) {
                                     Modifier
                                         .fillMaxWidth()
                                         .fillMaxHeight(fraction)
-                                        .clip(RoundedCornerShape(6.dp))
+                                        .clip(MaterialTheme.shapes.small)
                                         .background(if (season == stats.dominantSeason) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
                                 )
                             }
-                            Text(season, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 6.dp))
+                            Text(season, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 8.dp))
                         }
                     }
                 }
@@ -140,10 +139,10 @@ private fun StatsContent(stats: CollectionStats) {
 private fun StatCard(title: String, content: @Composable () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SectionLabel(title)
             content()
         }
@@ -165,8 +164,8 @@ private fun BarRow(label: String, count: Int, total: Int, color: Color = Materia
             Text(label, style = MaterialTheme.typography.bodyMedium)
             Text("$count", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
-            Box(Modifier.fillMaxWidth(if (total > 0) count.toFloat() / total else 0f).height(6.dp).background(color))
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(MaterialTheme.shapes.extraSmall).background(MaterialTheme.colorScheme.surfaceVariant)) {
+            Box(Modifier.fillMaxWidth(if (total > 0) count.toFloat() / total else 0f).height(8.dp).background(color))
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.joecode.fragrancevault.ui.auth
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -117,10 +118,10 @@ fun EmailAuthScreen(viewModel: AuthViewModel, onBack: () -> Unit) {
             Button(
                 onClick = submit,
                 enabled = !viewModel.busy,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
+                modifier = Modifier.fillMaxWidth().height(56.dp),
             ) {
                 if (viewModel.busy) {
-                    CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.height(20.dp))
+                    CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 } else {
                     Text(if (createAccount) "Create account" else "Sign in")
                 }

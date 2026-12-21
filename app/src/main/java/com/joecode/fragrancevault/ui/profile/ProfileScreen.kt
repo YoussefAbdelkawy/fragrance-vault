@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -111,7 +110,7 @@ fun ProfileContent(
         if (user.isGuest) {
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                shape = RoundedCornerShape(16.dp),
+                shape = MaterialTheme.shapes.large,
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("You're using a guest account", style = MaterialTheme.typography.titleMedium)
@@ -134,7 +133,7 @@ fun ProfileContent(
         SectionLabel("Scent passport")
         Card(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(16.dp),
+            shape = MaterialTheme.shapes.large,
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val count = state.countries.size
@@ -157,8 +156,8 @@ fun ProfileContent(
                                 "${country.split(" ").joinToString(" ") { it.capitalized() }}  $n",
                                 style = MaterialTheme.typography.labelMedium,
                                 modifier = Modifier
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small)
+                                    .padding(horizontal = 12.dp, vertical = 4.dp),
                             )
                         }
                     }
@@ -229,10 +228,10 @@ private fun Stat(value: String, label: String, modifier: Modifier) {
 private fun BadgeCard(badge: Badge, modifier: Modifier) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         modifier = modifier,
     ) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(
                 if (badge.earned) Icons.Filled.WorkspacePremium else Icons.Filled.Lock,
                 contentDescription = if (badge.earned) "Earned" else "Locked",

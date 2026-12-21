@@ -104,7 +104,7 @@ fun AddScreen(
                     "Pick the right fragrance to link barcode $it for everyone.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 20.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
             when {
@@ -150,11 +150,11 @@ fun AddScreen(
 @Composable
 private fun ResultRow(f: Fragrance, owned: Boolean, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FragranceImage(f.imageUrl, Modifier.size(52.dp))
+        FragranceImage(f.imageUrl, Modifier.size(56.dp))
         Column(Modifier.weight(1f)) {
             Text(f.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(f.brand, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

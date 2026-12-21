@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
@@ -109,7 +108,7 @@ fun HomeContent(
         if (state.loading) {
             LoadingState()
         } else {
-            LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
                 item { Greeting(user, now) }
                 item {
                     TodayCard(
@@ -129,7 +128,7 @@ fun HomeContent(
                         }
                     }
                     item {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             s.mostWorn?.let { (name, n) -> Text("Most worn: $name, $n ${if (n == 1) "time" else "times"}", style = MaterialTheme.typography.bodyMedium) }
                             s.mostComplimented?.let { (name, n) -> Text("Most complimented: $name, $n ${if (n == 1) "compliment" else "compliments"}", style = MaterialTheme.typography.bodyMedium) }
                         }
@@ -186,7 +185,7 @@ private fun TodayCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -281,7 +280,7 @@ private fun WearPickerSheet(shelf: List<SavedFragrance>, onDismiss: () -> Unit, 
             LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
                 items(shelf.filter { it.fragrance.matches(query) }, key = { it.docId }) { item ->
                     Row(
-                        Modifier.fillMaxWidth().clickable { onPick(item) }.padding(vertical = 10.dp),
+                        Modifier.fillMaxWidth().clickable { onPick(item) }.padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
