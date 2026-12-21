@@ -12,3 +12,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object CollectionTab
 @Serializable data object CommunityTab
 @Serializable data object ProfileTab
+
+// Screens opened from the tabs
+@Serializable data class DetailRoute(val source: String, val id: String)
+@Serializable data class AddRoute(val target: String)
+@Serializable data class CompareRoute(val leftId: String, val rightId: String)

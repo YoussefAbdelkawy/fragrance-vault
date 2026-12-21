@@ -3,6 +3,7 @@ package com.joecode.fragrancevault
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.joecode.fragrancevault.data.AuthRepository
+import com.joecode.fragrancevault.data.BarcodeRepository
 import com.joecode.fragrancevault.data.CatalogRepository
 import com.joecode.fragrancevault.data.LibraryRepository
 import com.joecode.fragrancevault.data.ModerationRepository
@@ -16,4 +17,5 @@ class AppContainer {
     val catalogRepository by lazy { CatalogRepository(db) }
     val libraryRepository by lazy { LibraryRepository(db) }
     val moderationRepository by lazy { ModerationRepository(db) }
+    val barcodeRepository by lazy { BarcodeRepository(db) }
 }
