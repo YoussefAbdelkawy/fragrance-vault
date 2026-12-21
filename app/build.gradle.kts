@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.joecode.fragrancevault"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.joecode.fragrancevault"

@@ -1,6 +1,6 @@
 [versions]
-agp = "9.0.1"
-kotlin = "2.2.10"
+agp = "9.5.3"
+kotlin = "2.3.0"
 googleServices = "4.4.4"
 composeBom = "2026.12.00"
 activityCompose = "1.12.2"
