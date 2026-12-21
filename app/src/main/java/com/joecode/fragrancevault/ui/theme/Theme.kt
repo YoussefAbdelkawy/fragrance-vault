@@ -120,14 +120,17 @@ val DisplayFamily = FontFamily(
 
 private val base = Typography()
 
+// Playfair defaults to old-style figures, where 0 looks like o. Prices and counts need lining figures.
+private const val LINING = "lnum"
+
 private val typography = Typography(
-    displayLarge = base.displayLarge.copy(fontFamily = DisplayFamily),
-    displayMedium = base.displayMedium.copy(fontFamily = DisplayFamily),
-    displaySmall = base.displaySmall.copy(fontFamily = DisplayFamily, fontWeight = FontWeight.Medium),
-    headlineLarge = base.headlineLarge.copy(fontFamily = DisplayFamily, fontWeight = FontWeight.Medium),
-    headlineMedium = base.headlineMedium.copy(fontFamily = DisplayFamily, fontWeight = FontWeight.Medium),
-    headlineSmall = base.headlineSmall.copy(fontFamily = DisplayFamily, fontWeight = FontWeight.Medium),
-    titleLarge = base.titleLarge.copy(fontFamily = DisplayFamily, fontWeight = FontWeight.Medium),
+    displayLarge = base.displayLarge.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING),
+    displayMedium = base.displayMedium.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING),
+    displaySmall = base.displaySmall.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING, fontWeight = FontWeight.Medium),
+    headlineLarge = base.headlineLarge.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING, fontWeight = FontWeight.Medium),
+    headlineMedium = base.headlineMedium.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING, fontWeight = FontWeight.Medium),
+    headlineSmall = base.headlineSmall.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING, fontWeight = FontWeight.Medium),
+    titleLarge = base.titleLarge.copy(fontFamily = DisplayFamily, fontFeatureSettings = LINING, fontWeight = FontWeight.Medium),
     titleMedium = base.titleMedium.copy(fontWeight = FontWeight.Medium),
     titleSmall = base.titleSmall.copy(fontWeight = FontWeight.Medium),
     bodyLarge = base.bodyLarge,

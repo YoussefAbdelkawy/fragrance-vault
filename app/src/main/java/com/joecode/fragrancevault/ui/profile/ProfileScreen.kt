@@ -153,7 +153,7 @@ fun ProfileContent(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         state.countries.forEach { (country, n) ->
                             Text(
-                                "${country.split(" ").joinToString(" ") { it.capitalized() }}  $n",
+                                "${countryDisplayName(country)}  $n",
                                 style = MaterialTheme.typography.labelMedium,
                                 modifier = Modifier
                                     .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small)
@@ -297,3 +297,9 @@ private fun LinkAccountDialog(
         dismissButton = { TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") } },
     )
 }
+
+private val lowercaseWords = setOf("of", "and", "the", "d'ivoire")
+
+/** "united states of america" becomes "United States of America". */
+internal fun countryDisplayName(key: String): String =
+    key.split(" ").mapIndexed { i, word -> if (i > 0 && word in lowercaseWords) word else word.capitalized() }.joinToString(" ")

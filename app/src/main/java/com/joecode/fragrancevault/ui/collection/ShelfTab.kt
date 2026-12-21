@@ -32,6 +32,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -98,42 +101,48 @@ private fun ShelfRow(
     onLongPress: (SavedFragrance) -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
+        // Bottles stand directly on the plank; their names sit underneath it.
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
             row.forEach { item ->
-                Column(
+                FragranceImage(
+                    url = item.fragrance.imageUrl,
+                    contentDescription = null,
                     modifier = Modifier
                         .weight(1f)
+                        .aspectRatio(0.7f)
                         .combinedClickable(
                             onClick = { onOpen(item) },
                             onLongClick = { onLongPress(item) },
+                            onClickLabel = "Open ${item.fragrance.name}",
                             onLongClickLabel = "Remove from shelf",
-                        ),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    FragranceImage(
-                        url = item.fragrance.imageUrl,
-                        contentDescription = item.fragrance.name,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(0.7f),
-                    )
-                    Text(
-                        item.fragrance.name,
-                        style = MaterialTheme.typography.labelMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
+                        )
+                        .semantics { contentDescription = "${item.fragrance.name} by ${item.fragrance.brand}" },
+                )
             }
             repeat(BOTTLES_PER_SHELF - row.size) { Spacer(Modifier.weight(1f)) }
         }
-        // The wooden shelf the bottles stand on.
-        Spacer(Modifier.height(4.dp))
         Box(Modifier.fillMaxWidth().height(8.dp).background(VaultColors.ShelfWood))
         Box(Modifier.fillMaxWidth().height(4.dp).background(VaultColors.ShelfShadow))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            row.forEach { item ->
+                Text(
+                    item.fragrance.name,
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 2,
+                    minLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f).clearAndSetSemantics { },
+                )
+            }
+            repeat(BOTTLES_PER_SHELF - row.size) { Spacer(Modifier.weight(1f)) }
+        }
     }
 }

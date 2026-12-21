@@ -58,7 +58,7 @@ private fun StatsContent(stats: CollectionStats) {
                 BigNumber(formatPrice(stats.totalValue), "estimated value")
             }
             Text(
-                BottleType.entries.joinToString("  ·  ") { "${stats.byType[it] ?: 0} ${it.label.lowercase()}" },
+                BottleType.entries.joinToString("  ·  ") { type -> val n = stats.byType[type] ?: 0; "$n ${type.label.lowercase()}${if (n == 1) "" else "s"}" },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

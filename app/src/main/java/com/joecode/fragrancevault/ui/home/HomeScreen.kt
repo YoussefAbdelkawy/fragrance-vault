@@ -122,7 +122,7 @@ fun HomeContent(
                 state.summary?.takeIf { it.total > 0 }?.let { s ->
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            MiniStat("${s.streakDays}", if (s.streakDays == 1) "day streak" else "days streak", Modifier.weight(1f))
+                            MiniStat("${s.streakDays}", "day streak", Modifier.weight(1f))
                             MiniStat("${s.total}", if (s.total == 1) "wear logged" else "wears logged", Modifier.weight(1f))
                             MiniStat("${s.compliments}", if (s.compliments == 1) "compliment" else "compliments", Modifier.weight(1f))
                         }

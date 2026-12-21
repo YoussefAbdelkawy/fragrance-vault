@@ -1,9 +1,10 @@
 package com.joecode.fragrancevault.ui.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -14,10 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.joecode.fragrancevault.R
-import com.joecode.fragrancevault.ui.theme.VaultColors
 
 /**
  * Bottle image with a fallback. The original app rewrote every Fragella
@@ -47,12 +46,18 @@ fun FragranceImage(url: String?, modifier: Modifier = Modifier, contentDescripti
 
 @Composable
 private fun Placeholder() {
-    Image(
-        painter = painterResource(R.drawable.ic_bottle),
-        contentDescription = null,
-        colorFilter = ColorFilter.tint(VaultColors.Outline),
-        modifier = Modifier.fillMaxSize().padding(12.dp),
-    )
+    // A quiet tile rather than a solid grey bottle, so missing images don't dominate a list.
+    Box(
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.ic_bottle),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)),
+            modifier = Modifier.fillMaxSize(0.45f),
+        )
+    }
 }
 
 internal fun imageCandidates(url: String?): List<String> {
