@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.joecode.fragrancevault.data.normalizeCountry
 import com.joecode.fragrancevault.ui.theme.VaultColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,60 +52,31 @@ private fun loadWorldMap(context: Context): WorldMap {
         .also { cachedMap = it }
 }
 
-/** Alternative spellings mapped to the dataset's country names. */
-private val aliases = mapOf(
-    "usa" to "united states of america",
-    "us" to "united states of america",
-    "u.s.a." to "united states of america",
-    "united states" to "united states of america",
-    "america" to "united states of america",
-    "uk" to "united kingdom",
-    "u.k." to "united kingdom",
-    "england" to "united kingdom",
-    "great britain" to "united kingdom",
-    "britain" to "united kingdom",
-    "scotland" to "united kingdom",
-    "uae" to "united arab emirates",
-    "u.a.e." to "united arab emirates",
-    "emirates" to "united arab emirates",
-    "dubai" to "united arab emirates",
-    "czech republic" to "czechia",
-    "korea" to "south korea",
-    "republic of korea" to "south korea",
-    "holland" to "netherlands",
-    "the netherlands" to "netherlands",
-    "ivory coast" to "côte d'ivoire",
-    "north macedonia" to "macedonia",
-    "bosnia and herzegovina" to "bosnia and herz.",
-    "dominican republic" to "dominican rep.",
-    "türkiye" to "turkey",
-    "turkiye" to "turkey",
-    "russian federation" to "russia",
-    "kingdom of saudi arabia" to "saudi arabia",
-    "ksa" to "saudi arabia",
-)
-
-internal fun normalizeCountry(raw: String?): String? {
-    val key = raw?.trim()?.lowercase()?.removePrefix("the ")?.takeIf { it.isNotEmpty() } ?: return null
-    return aliases[key] ?: key
-}
-
 @Composable
 fun OriginMap(country: String?, modifier: Modifier = Modifier) {
+    CountriesMap(
+        countries = listOfNotNull(country),
+        description = "World map" + (country?.let { " highlighting $it" } ?: ""),
+        modifier = modifier,
+    )
+}
+
+/** World map with every country in [countries] highlighted, used for the scent passport. */
+@Composable
+fun CountriesMap(countries: Collection<String>, description: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var map by remember { mutableStateOf(cachedMap) }
     LaunchedEffect(Unit) {
         if (map == null) map = withContext(Dispatchers.IO) { loadWorldMap(context) }
     }
-    val target = normalizeCountry(country)
     val loaded = map ?: return
-    val highlighted = target?.let { loaded.countries[it] }
+    val highlighted = countries.mapNotNull { normalizeCountry(it)?.let(loaded.countries::get) }
 
     Canvas(
         modifier
             .fillMaxWidth()
             .aspectRatio(loaded.width / loaded.height)
-            .semantics { contentDescription = "World map" + (country?.let { " highlighting $it" } ?: "") },
+            .semantics { contentDescription = description },
     ) {
         val s = size.width / loaded.width
         scale(s, pivot = androidx.compose.ui.geometry.Offset.Zero) {
@@ -112,9 +84,7 @@ fun OriginMap(country: String?, modifier: Modifier = Modifier) {
                 drawPath(path, VaultColors.SurfaceHigh)
                 drawPath(path, VaultColors.Background, style = Stroke(width = 0.6f))
             }
-            if (highlighted != null) {
-                drawPath(highlighted, VaultColors.Gold)
-            }
+            highlighted.forEach { drawPath(it, VaultColors.Gold) }
         }
     }
 }
