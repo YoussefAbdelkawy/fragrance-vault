@@ -30,6 +30,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.joecode.fragrancevault.data.AppUser
+import androidx.navigation.toRoute
+import com.joecode.fragrancevault.ui.add.AddScreen
+import com.joecode.fragrancevault.ui.add.AddViewModel
+import com.joecode.fragrancevault.ui.appViewModel
+import com.joecode.fragrancevault.ui.collection.AddTarget
+import com.joecode.fragrancevault.ui.collection.CollectionScreen
+import com.joecode.fragrancevault.ui.collection.CollectionViewModel
+import com.joecode.fragrancevault.ui.detail.DetailScreen
+import com.joecode.fragrancevault.ui.detail.DetailSource
+import com.joecode.fragrancevault.ui.detail.DetailViewModel
 import com.joecode.fragrancevault.ui.placeholder.ComingSoonScreen
 import com.joecode.fragrancevault.ui.profile.ProfileScreen
 import kotlin.reflect.KClass
@@ -56,11 +66,13 @@ fun MainShell(user: AppUser) {
     val backStack by nav.currentBackStackEntryAsState()
     val destination = backStack?.destination
 
+    val onTab = tabs.any { tab -> destination?.hasRoute(tab.routeClass) == true }
+
     Scaffold(
         // Each screen handles its own status bar inset; this padding is only the bottom bar.
         contentWindowInsets = WindowInsets(0),
         bottomBar = {
-            NavigationBar {
+            if (onTab) NavigationBar {
                 tabs.forEach { tab ->
                     val selected = destination?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true
                     NavigationBarItem(
@@ -86,9 +98,37 @@ fun MainShell(user: AppUser) {
         ) {
             composable<HomeTab> { ComingSoonScreen("Home") }
             composable<SearchTab> { ComingSoonScreen("Search") }
-            composable<CollectionTab> { ComingSoonScreen("Collection") }
+            composable<CollectionTab> {
+                val vm = appViewModel(key = "collection-${user.uid}") {
+                    CollectionViewModel(user.uid, it.libraryRepository)
+                }
+                CollectionScreen(
+                    viewModel = vm,
+                    onOpenSaved = { item, fromWishlist ->
+                        val source = if (fromWishlist) DetailSource.Wishlist else DetailSource.Shelf
+                        nav.navigate(DetailRoute(source.name, item.docId))
+                    },
+                    onAdd = { target -> nav.navigate(AddRoute(target.name)) },
+                )
+            }
             composable<CommunityTab> { ComingSoonScreen("Community") }
             composable<ProfileTab> { ProfileScreen(user = user) }
+
+            composable<DetailRoute> { entry ->
+                val route = entry.toRoute<DetailRoute>()
+                val source = DetailSource.valueOf(route.source)
+                val vm = appViewModel(key = "detail-${route.source}-${route.id}") {
+                    DetailViewModel(user.uid, source, route.id, it.catalogRepository, it.libraryRepository)
+                }
+                DetailScreen(viewModel = vm, source = source, onBack = { nav.popBackStack() })
+            }
+            composable<AddRoute> { entry ->
+                val target = AddTarget.valueOf(entry.toRoute<AddRoute>().target)
+                val vm = appViewModel(key = "add-${target.name}") {
+                    AddViewModel(user.uid, target, it.catalogRepository, it.libraryRepository, it.barcodeRepository)
+                }
+                AddScreen(viewModel = vm, onBack = { nav.popBackStack() }, onSubmitNew = null)
+            }
         }
     }
 }

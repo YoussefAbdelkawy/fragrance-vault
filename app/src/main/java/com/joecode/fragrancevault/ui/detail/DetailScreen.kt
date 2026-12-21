@@ -1,0 +1,247 @@
+package com.joecode.fragrancevault.ui.detail
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.joecode.fragrancevault.data.Fragrance
+import com.joecode.fragrancevault.data.SEASONS
+import com.joecode.fragrancevault.data.seasonGroup
+import com.joecode.fragrancevault.ui.components.AddToShelfSheet
+import com.joecode.fragrancevault.ui.components.AddToWishlistSheet
+import com.joecode.fragrancevault.ui.components.FragranceImage
+import com.joecode.fragrancevault.ui.components.LoadingState
+import com.joecode.fragrancevault.ui.components.MessageState
+import com.joecode.fragrancevault.ui.components.OriginMap
+import com.joecode.fragrancevault.ui.components.SectionLabel
+import com.joecode.fragrancevault.ui.util.capitalized
+import com.joecode.fragrancevault.ui.util.formatPrice
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () -> Unit) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    var sheet by remember { mutableStateOf<String?>(null) }
+    var confirmRemove by remember { mutableStateOf(false) }
+
+    LaunchedEffect(viewModel) { viewModel.messages.collect { snackbar.showSnackbar(it) } }
+    LaunchedEffect(viewModel) { viewModel.closed.collect { onBack() } }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {},
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        when (val s = state) {
+            DetailState.Loading -> LoadingState(Modifier.padding(padding))
+            DetailState.NotFound -> MessageState(
+                "Fragrance not found",
+                "It may have been removed. Go back and try again.",
+                Modifier.padding(padding),
+            )
+            is DetailState.Ready -> {
+                Column(
+                    Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                ) {
+                    Header(s.fragrance)
+                    Actions(
+                        state = s,
+                        source = source,
+                        onAddShelf = { sheet = "shelf" },
+                        onAddWishlist = { sheet = "wishlist" },
+                        onRemove = { confirmRemove = true },
+                    )
+                    Body(s.fragrance)
+                }
+                when (sheet) {
+                    "shelf" -> AddToShelfSheet(s.fragrance, onDismiss = { sheet = null }) {
+                        viewModel.addToShelf(it); sheet = null
+                    }
+                    "wishlist" -> AddToWishlistSheet(s.fragrance, onDismiss = { sheet = null }) { type, priority, note ->
+                        viewModel.addToWishlist(type, priority, note); sheet = null
+                    }
+                }
+                if (confirmRemove) {
+                    val where = if (source == DetailSource.Wishlist) "wishlist" else "shelf"
+                    AlertDialog(
+                        onDismissRequest = { confirmRemove = false },
+                        title = { Text("Remove from your $where?") },
+                        confirmButton = {
+                            TextButton(onClick = { confirmRemove = false; viewModel.removeSaved() }) {
+                                Text("Remove", color = MaterialTheme.colorScheme.error)
+                            }
+                        },
+                        dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Keep it") } },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Header(f: Fragrance) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FragranceImage(f.imageUrl, Modifier.fillMaxWidth().height(260.dp), contentDescription = f.name)
+        Text(f.brand.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+        Text(f.name, style = MaterialTheme.typography.headlineMedium)
+        val facts = listOfNotNull(f.oilType, f.gender?.capitalized(), f.year, f.price?.let(::formatPrice))
+        if (facts.isNotEmpty()) {
+            Text(facts.joinToString("  ·  "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun Actions(
+    state: DetailState.Ready,
+    source: DetailSource,
+    onAddShelf: () -> Unit,
+    onAddWishlist: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+        when (source) {
+            DetailSource.Catalogue -> {
+                Button(onClick = onAddShelf, enabled = !state.onShelf, modifier = Modifier.weight(1f)) {
+                    Text(if (state.onShelf) "On your shelf" else "Add to shelf")
+                }
+                OutlinedButton(onClick = onAddWishlist, enabled = !state.onWishlist && !state.onShelf, modifier = Modifier.weight(1f)) {
+                    Text(if (state.onWishlist) "On your wishlist" else "Add to wishlist")
+                }
+            }
+            DetailSource.Shelf, DetailSource.Wishlist -> {
+                OutlinedButton(onClick = onRemove, modifier = Modifier.weight(1f)) {
+                    Text(if (source == DetailSource.Wishlist) "Remove from wishlist" else "Remove from shelf")
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Body(f: Fragrance) {
+    if (f.mainAccords.isNotEmpty()) {
+        Section("Main accords") {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                f.mainAccords.forEach { AssistChip(onClick = {}, label = { Text(it.capitalized()) }) }
+            }
+        }
+    }
+    if (!f.notes.isEmpty) {
+        Section("Notes") {
+            NoteLayer("Top", f.notes.top)
+            NoteLayer("Heart", f.notes.middle)
+            NoteLayer("Base", f.notes.base)
+        }
+    }
+    if (f.longevity != null || f.sillage != null) {
+        Section("Performance") {
+            Row(Modifier.fillMaxWidth()) {
+                Fact("Longevity", f.longevity?.capitalized() ?: "Unknown", Modifier.weight(1f))
+                Fact("Sillage", f.sillage?.capitalized() ?: "Unknown", Modifier.weight(1f))
+            }
+        }
+    }
+    val seasons = f.seasonRanking.mapNotNull { r -> seasonGroup(r.name)?.let { it to r.score } }
+        .groupBy({ it.first }, { it.second }).mapValues { it.value.sum() }
+    if (seasons.isNotEmpty()) {
+        Section("Best seasons") {
+            val max = seasons.values.max().takeIf { it > 0 } ?: 1.0
+            SEASONS.forEach { season ->
+                val score = seasons[season] ?: 0.0
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(season, Modifier.weight(0.3f), style = MaterialTheme.typography.bodyMedium)
+                    Row(Modifier.weight(0.7f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                        val fraction = (score / max).toFloat().coerceIn(0f, 1f)
+                        if (fraction > 0f) {
+                            Row(Modifier.fillMaxWidth(fraction).height(8.dp).background(MaterialTheme.colorScheme.primary)) {}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (f.perfumers != null) {
+        Section("Perfumer") { Text(f.perfumers, style = MaterialTheme.typography.bodyLarge) }
+    }
+    if (f.country != null) {
+        Section("Origin") {
+            Text(f.country, style = MaterialTheme.typography.bodyLarge)
+            OriginMap(country = f.country, modifier = Modifier.padding(top = 8.dp))
+        }
+    }
+    Row(Modifier.height(24.dp)) {}
+}
+
+@Composable
+private fun Section(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionLabel(title)
+        content()
+    }
+}
+
+@Composable
+private fun NoteLayer(label: String, notes: List<String>) {
+    if (notes.isEmpty()) return
+    Row(Modifier.fillMaxWidth()) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.25f))
+        Text(notes.joinToString(", "), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(0.75f))
+    }
+}
+
+@Composable
+private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(value, style = MaterialTheme.typography.titleMedium)
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
