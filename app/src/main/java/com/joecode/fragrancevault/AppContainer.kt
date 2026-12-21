@@ -7,6 +7,7 @@ import com.joecode.fragrancevault.data.BarcodeRepository
 import com.joecode.fragrancevault.data.CatalogRepository
 import com.joecode.fragrancevault.data.LibraryRepository
 import com.joecode.fragrancevault.data.ModerationRepository
+import com.joecode.fragrancevault.data.WearRepository
 
 /** Creates the app's single instances of each repository. */
 class AppContainer {
@@ -18,4 +19,5 @@ class AppContainer {
     val libraryRepository by lazy { LibraryRepository(db) }
     val moderationRepository by lazy { ModerationRepository(db) }
     val barcodeRepository by lazy { BarcodeRepository(db) }
+    val wearRepository by lazy { WearRepository(db) }
 }
