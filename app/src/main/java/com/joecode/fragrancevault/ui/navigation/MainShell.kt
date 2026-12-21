@@ -19,6 +19,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -41,6 +42,13 @@ import com.joecode.fragrancevault.ui.detail.DetailScreen
 import com.joecode.fragrancevault.ui.detail.DetailSource
 import com.joecode.fragrancevault.ui.detail.DetailViewModel
 import com.joecode.fragrancevault.ui.placeholder.ComingSoonScreen
+import android.widget.Toast
+import com.joecode.fragrancevault.ui.admin.AdminScreen
+import com.joecode.fragrancevault.ui.admin.AdminViewModel
+import com.joecode.fragrancevault.ui.admin.ReviewScreen
+import com.joecode.fragrancevault.ui.admin.ReviewViewModel
+import com.joecode.fragrancevault.ui.submit.SubmitScreen
+import com.joecode.fragrancevault.ui.submit.SubmitViewModel
 import com.joecode.fragrancevault.ui.search.CompareScreen
 import com.joecode.fragrancevault.ui.search.SearchScreen
 import com.joecode.fragrancevault.ui.search.SearchViewModel
@@ -126,7 +134,7 @@ fun MainShell(user: AppUser) {
                 )
             }
             composable<CommunityTab> { ComingSoonScreen("Community") }
-            composable<ProfileTab> { ProfileScreen(user = user) }
+            composable<ProfileTab> { ProfileScreen(user = user, onOpenAdmin = { nav.navigate(AdminRoute) }) }
 
             composable<DetailRoute> { entry ->
                 val route = entry.toRoute<DetailRoute>()
@@ -146,7 +154,46 @@ fun MainShell(user: AppUser) {
                 val vm = appViewModel(key = "add-${target.name}") {
                     AddViewModel(user.uid, target, it.catalogRepository, it.libraryRepository, it.barcodeRepository)
                 }
-                AddScreen(viewModel = vm, onBack = { nav.popBackStack() }, onSubmitNew = null)
+                AddScreen(
+                    viewModel = vm,
+                    onBack = { nav.popBackStack() },
+                    onSubmitNew = { name -> nav.navigate(SubmitRoute(target.name, name)) },
+                )
+            }
+            composable<SubmitRoute> { entry ->
+                val route = entry.toRoute<SubmitRoute>()
+                val context = LocalContext.current
+                val vm = appViewModel(key = "submit-${route.target}") {
+                    SubmitViewModel(user.uid, AddTarget.valueOf(route.target), route.prefill, it.moderationRepository, it.libraryRepository)
+                }
+                SubmitScreen(
+                    viewModel = vm,
+                    onDone = { message ->
+                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                        nav.popBackStack()
+                    },
+                    onBack = { nav.popBackStack() },
+                )
+            }
+            composable<AdminRoute> {
+                val vm = appViewModel(key = "admin-${user.uid}") { AdminViewModel(user.uid, it.moderationRepository) }
+                LaunchedEffect(Unit) { vm.refresh() }
+                AdminScreen(viewModel = vm, onReview = { nav.navigate(ReviewRoute(it.docId)) }, onBack = { nav.popBackStack() })
+            }
+            composable<ReviewRoute> { entry ->
+                val docId = entry.toRoute<ReviewRoute>().docId
+                val context = LocalContext.current
+                val vm = appViewModel(key = "review-$docId") {
+                    ReviewViewModel(user.uid, docId, it.moderationRepository, it.catalogRepository)
+                }
+                ReviewScreen(
+                    viewModel = vm,
+                    onDone = { message ->
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                        nav.popBackStack()
+                    },
+                    onBack = { nav.popBackStack() },
+                )
             }
         }
     }
