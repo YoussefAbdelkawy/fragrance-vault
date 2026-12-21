@@ -142,7 +142,7 @@ fun DetailContent(
 private fun Header(f: Fragrance) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FragranceImage(f.imageUrl, Modifier.fillMaxWidth().height(260.dp), contentDescription = f.name)
-        Text(f.brand.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+        Text(f.brand.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(f.name, style = MaterialTheme.typography.headlineMedium)
         val facts = listOfNotNull(f.oilType, f.gender?.capitalized(), f.year, f.price?.let(::formatPrice))
         if (facts.isNotEmpty()) {

@@ -3,6 +3,8 @@ package com.joecode.fragrancevault.ui.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -15,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.joecode.fragrancevault.R
 
@@ -47,15 +50,17 @@ fun FragranceImage(url: String?, modifier: Modifier = Modifier, contentDescripti
 @Composable
 private fun Placeholder() {
     // A quiet tile rather than a solid grey bottle, so missing images don't dominate a list.
-    Box(
+    BoxWithConstraints(
         Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium),
         contentAlignment = Alignment.Center,
     ) {
+        // Scales with small thumbnails but stays modest on the large detail image.
+        val iconSize = minOf(minOf(maxWidth, maxHeight) * 0.45f, 64.dp)
         Image(
             painter = painterResource(R.drawable.ic_bottle),
             contentDescription = null,
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)),
-            modifier = Modifier.fillMaxSize(0.45f),
+            modifier = Modifier.size(iconSize),
         )
     }
 }
