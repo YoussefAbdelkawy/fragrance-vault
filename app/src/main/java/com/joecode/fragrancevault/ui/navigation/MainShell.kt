@@ -41,6 +41,11 @@ import com.joecode.fragrancevault.ui.detail.DetailScreen
 import com.joecode.fragrancevault.ui.detail.DetailSource
 import com.joecode.fragrancevault.ui.detail.DetailViewModel
 import com.joecode.fragrancevault.ui.placeholder.ComingSoonScreen
+import com.joecode.fragrancevault.ui.search.CompareScreen
+import com.joecode.fragrancevault.ui.search.SearchScreen
+import com.joecode.fragrancevault.ui.search.SearchViewModel
+import androidx.compose.ui.platform.LocalContext
+import com.joecode.fragrancevault.FragranceVaultApp
 import com.joecode.fragrancevault.ui.profile.ProfileScreen
 import kotlin.reflect.KClass
 
@@ -97,7 +102,16 @@ fun MainShell(user: AppUser) {
             modifier = Modifier.padding(padding),
         ) {
             composable<HomeTab> { ComingSoonScreen("Home") }
-            composable<SearchTab> { ComingSoonScreen("Search") }
+            composable<SearchTab> {
+                val vm = appViewModel(key = "search-${user.uid}") {
+                    SearchViewModel(user.uid, it.catalogRepository, it.libraryRepository)
+                }
+                SearchScreen(
+                    viewModel = vm,
+                    onOpen = { nav.navigate(DetailRoute(DetailSource.Catalogue.name, it.id)) },
+                    onCompare = { a, b -> nav.navigate(CompareRoute(a.id, b.id)) },
+                )
+            }
             composable<CollectionTab> {
                 val vm = appViewModel(key = "collection-${user.uid}") {
                     CollectionViewModel(user.uid, it.libraryRepository)
@@ -121,6 +135,11 @@ fun MainShell(user: AppUser) {
                     DetailViewModel(user.uid, source, route.id, it.catalogRepository, it.libraryRepository)
                 }
                 DetailScreen(viewModel = vm, source = source, onBack = { nav.popBackStack() })
+            }
+            composable<CompareRoute> { entry ->
+                val route = entry.toRoute<CompareRoute>()
+                val container = (LocalContext.current.applicationContext as FragranceVaultApp).container
+                CompareScreen(container.catalogRepository, route.leftId, route.rightId, onBack = { nav.popBackStack() })
             }
             composable<AddRoute> { entry ->
                 val target = AddTarget.valueOf(entry.toRoute<AddRoute>().target)

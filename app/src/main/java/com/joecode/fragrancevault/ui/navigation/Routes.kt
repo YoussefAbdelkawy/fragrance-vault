@@ -16,3 +16,4 @@ import kotlinx.serialization.Serializable
 // Screens opened from the tabs
 @Serializable data class DetailRoute(val source: String, val id: String)
 @Serializable data class AddRoute(val target: String)
+@Serializable data class CompareRoute(val leftId: String, val rightId: String)
