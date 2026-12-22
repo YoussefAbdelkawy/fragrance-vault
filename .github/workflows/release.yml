@@ -1,7 +1,9 @@
 name: Release
 
 # Builds a signed APK and publishes it as a GitHub release when a version tag
-# such as v1.0.0 is pushed. Needs these repository secrets:
+# such as v1.0.0 is pushed, or when the workflow is run by hand with a version.
+# A manual run builds the branch it is started from and creates the tag at that
+# commit if the tag does not exist yet. Needs these repository secrets:
 #   GOOGLE_SERVICES_JSON    contents of app/google-services.json
 #   KEYSTORE_BASE64         the release keystore, base64 encoded
 #   KEYSTORE_PASSWORD       keystore password
@@ -15,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to build, for example v1.0.0
+        description: Version to release, for example v1.0.0. Created at the selected branch if it does not exist.
         required: true
 
 jobs:
@@ -28,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ github.event_name == 'push' && github.ref || github.sha }}
 
       - uses: actions/setup-java@v5
         with:
@@ -83,7 +85,7 @@ jobs:
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" "$apk" "$apk.sha256" --clobber
           elif [ -f "$notes" ]; then
-            gh release create "$TAG" "$apk" "$apk.sha256" --title "Fragrance Vault ${TAG}" --notes-file "$notes"
+            gh release create "$TAG" "$apk" "$apk.sha256" --target "$GITHUB_SHA" --title "Fragrance Vault ${TAG}" --notes-file "$notes"
           else
-            gh release create "$TAG" "$apk" "$apk.sha256" --title "Fragrance Vault ${TAG}" --generate-notes
+            gh release create "$TAG" "$apk" "$apk.sha256" --target "$GITHUB_SHA" --title "Fragrance Vault ${TAG}" --generate-notes
           fi
