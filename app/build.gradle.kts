@@ -18,8 +18,8 @@ android {
         applicationId = "com.joecode.fragrancevault"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.1.0"
     }
 
     // Release signing comes from keystore.properties locally or from
