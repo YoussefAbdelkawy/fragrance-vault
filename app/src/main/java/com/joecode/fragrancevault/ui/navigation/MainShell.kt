@@ -44,7 +44,8 @@ import com.joecode.fragrancevault.ui.collection.CollectionViewModel
 import com.joecode.fragrancevault.ui.detail.DetailScreen
 import com.joecode.fragrancevault.ui.detail.DetailSource
 import com.joecode.fragrancevault.ui.detail.DetailViewModel
-import com.joecode.fragrancevault.ui.placeholder.ComingSoonScreen
+import com.joecode.fragrancevault.ui.community.CommunityScreen
+import com.joecode.fragrancevault.ui.community.CommunityViewModel
 import android.widget.Toast
 import com.joecode.fragrancevault.ui.admin.AdminScreen
 import com.joecode.fragrancevault.ui.admin.AdminViewModel
@@ -148,7 +149,12 @@ fun MainShell(user: AppUser) {
                     onAdd = { target -> nav.navigate(AddRoute(target.name)) },
                 )
             }
-            composable<CommunityTab> { ComingSoonScreen("Community") }
+            composable<CommunityTab> {
+                val vm = appViewModel(key = "community-${user.uid}-${user.isGuest}") {
+                    CommunityViewModel(user, it.communityRepository)
+                }
+                CommunityScreen(viewModel = vm)
+            }
             composable<ProfileTab> {
                 val vm = appViewModel(key = "profile-${user.uid}-${user.isGuest}") {
                     ProfileViewModel(user, it.authRepository, it.libraryRepository, it.wearRepository, it.moderationRepository)
