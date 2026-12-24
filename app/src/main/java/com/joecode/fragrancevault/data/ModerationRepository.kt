@@ -7,10 +7,11 @@ import kotlinx.coroutines.tasks.await
 /**
  * Community submissions and the admin tools around them.
  *
- * Flow: a user submits a fragrance into `fragrances_pending`. An admin (a
- * document in `admins/{uid}`) edits it if needed, then approves it into
- * `fragrances` or rejects it into `fragrances_rejected`. Super admins
- * (`superAdmin: true`) can grant and revoke admin access.
+ * Flow: a user submits a fragrance into `fragrances_pending`, or suggests a
+ * fix in `corrections`. The catalogue bot (tools/catalogue-bot, run by GitHub
+ * Actions every six hours) checks them and publishes, merges or rejects them
+ * with no person involved. Admins can still review a submission by hand before
+ * the bot gets to it. Super admins (`superAdmin: true`) manage admin access.
  */
 class ModerationRepository(private val db: FirebaseFirestore) {
 
@@ -146,4 +147,54 @@ class ModerationRepository(private val db: FirebaseFirestore) {
         }
         return fresh.size
     }
+
+    suspend fun botStatus(): BotStatus? {
+        val doc = db.collection("meta").document("bot").get().await()
+        if (!doc.exists()) return null
+        val d = doc.data.orEmpty()
+        fun n(k: String) = (d[k] as? Number)?.toInt() ?: 0
+        return BotStatus(
+            lastRun = doc.getTimestamp("lastRun")?.toDate()?.time,
+            catalogueSize = n("catalogueSize"),
+            published = n("published"),
+            merged = n("merged"),
+            rejected = n("rejected"),
+            corrected = n("corrected"),
+        )
+    }
+
+    suspend fun suggestCorrection(uid: String, fragranceId: String, field: String, value: String) {
+        db.collection("corrections").add(
+            mapOf(
+                "fragranceId" to fragranceId,
+                "field" to field,
+                "value" to value.trim(),
+                "submittedBy" to uid,
+                "status" to "open",
+                "createdAt" to System.currentTimeMillis(),
+            ),
+        ).await()
+    }
 }
+
+/** Summary of the catalogue bot's last run, from meta/bot. */
+data class BotStatus(
+    val lastRun: Long?,
+    val catalogueSize: Int,
+    val published: Int,
+    val merged: Int,
+    val rejected: Int,
+    val corrected: Int,
+)
+
+/** Fields users can suggest corrections for, with the label shown in the app. */
+val CORRECTABLE_FIELDS = listOf(
+    "longevity" to "Longevity",
+    "sillage" to "Sillage",
+    "year" to "Release year",
+    "country" to "Country",
+    "price" to "Price (USD)",
+    "oilType" to "Concentration",
+    "gender" to "Gender",
+    "perfumers" to "Perfumer",
+)

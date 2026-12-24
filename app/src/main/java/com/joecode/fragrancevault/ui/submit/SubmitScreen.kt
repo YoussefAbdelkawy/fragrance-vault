@@ -108,7 +108,7 @@ fun SubmitScreen(viewModel: SubmitViewModel, onDone: (message: String) -> Unit, 
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                "Can't find it in the catalogue? Add the details you know. An admin checks every submission before it goes live.",
+                "Can't find it in the catalogue? Add the details you know. Every submission is checked automatically, usually within six hours, and published if it passes.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -122,7 +122,7 @@ fun SubmitScreen(viewModel: SubmitViewModel, onDone: (message: String) -> Unit, 
             }
             Button(onClick = viewModel::submit, enabled = !viewModel.busy, modifier = Modifier.fillMaxWidth().height(56.dp)) {
                 if (viewModel.busy) CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                else Text("Submit for review")
+                else Text("Submit fragrance")
             }
         }
     }

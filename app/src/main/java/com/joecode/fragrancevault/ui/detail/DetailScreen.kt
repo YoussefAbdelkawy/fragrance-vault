@@ -20,10 +20,12 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -44,6 +46,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.joecode.fragrancevault.data.CORRECTABLE_FIELDS
 import com.joecode.fragrancevault.data.Fragrance
 import com.joecode.fragrancevault.data.SEASONS
 import com.joecode.fragrancevault.data.seasonGroup
@@ -64,6 +67,7 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
     val snackbar = remember { SnackbarHostState() }
     var sheet by remember { mutableStateOf<String?>(null) }
     var confirmRemove by remember { mutableStateOf(false) }
+    var suggesting by remember { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) { viewModel.messages.collect { snackbar.showSnackbar(it) } }
     LaunchedEffect(viewModel) { viewModel.closed.collect { onBack() } }
@@ -95,7 +99,14 @@ fun DetailScreen(viewModel: DetailViewModel, source: DetailSource, onBack: () ->
                     onAddWishlist = { sheet = "wishlist" },
                     onRemove = { confirmRemove = true },
                     modifier = Modifier.padding(padding),
+                    onSuggest = if (source == DetailSource.Catalogue && viewModel.canSuggest) ({ suggesting = true }) else null,
                 )
+                if (suggesting) {
+                    CorrectionDialog(
+                        onDismiss = { suggesting = false },
+                        onSend = { field, value -> viewModel.suggestCorrection(field, value); suggesting = false },
+                    )
+                }
                 when (sheet) {
                     "shelf" -> AddToShelfSheet(s.fragrance, onDismiss = { sheet = null }) {
                         viewModel.addToShelf(it); sheet = null
@@ -132,6 +143,7 @@ fun DetailContent(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
     animate: Boolean = true,
+    onSuggest: (() -> Unit)? = null,
 ) {
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -141,6 +153,10 @@ fun DetailContent(
         StatTiles(state.fragrance)
         Actions(state = state, source = source, onAddShelf = onAddShelf, onAddWishlist = onAddWishlist, onRemove = onRemove)
         Body(state.fragrance)
+        if (onSuggest != null) {
+            TextButton(onClick = onSuggest, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Suggest a correction") }
+        }
+        Row(Modifier.height(24.dp)) {}
     }
 }
 
@@ -254,7 +270,6 @@ private fun Body(f: Fragrance) {
             OriginMap(country = f.country, modifier = Modifier.padding(top = 8.dp))
         }
     }
-    Row(Modifier.height(24.dp)) {}
 }
 
 @Composable
@@ -272,4 +287,46 @@ private fun NoteLayer(label: String, notes: List<String>) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.25f))
         Text(notes.joinToString(", "), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(0.75f))
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CorrectionDialog(onDismiss: () -> Unit, onSend: (String, String) -> Unit) {
+    var field by remember { mutableStateOf(CORRECTABLE_FIELDS.first().first) }
+    var value by remember { mutableStateOf("") }
+    val hint = when (field) {
+        "longevity" -> "very weak, weak, moderate, long lasting or very long lasting"
+        "sillage" -> "intimate, soft, moderate, strong or enormous"
+        "gender" -> "for men, for women or for women and men"
+        "year" -> "For example 2015"
+        "price" -> "For example 120"
+        else -> null
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Suggest a correction") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    "Fixes are applied automatically once two collectors suggest the same value.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CORRECTABLE_FIELDS.forEach { (key, label) ->
+                        FilterChip(selected = field == key, onClick = { field = key }, label = { Text(label) })
+                    }
+                }
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = { if (it.length <= 120) value = it },
+                    label = { Text("Correct value") },
+                    supportingText = hint?.let { { Text(it) } },
+                    singleLine = true,
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSend(field, value) }, enabled = value.isNotBlank()) { Text("Send suggestion") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
 }

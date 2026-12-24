@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -48,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.joecode.fragrancevault.data.AdminEntry
+import com.joecode.fragrancevault.data.BotStatus
 import com.joecode.fragrancevault.data.PendingSubmission
 import com.joecode.fragrancevault.ui.components.FragranceImage
 import com.joecode.fragrancevault.ui.components.LoadingState
@@ -66,7 +68,7 @@ fun AdminScreen(viewModel: AdminViewModel, onReview: (PendingSubmission) -> Unit
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Admin") },
+                title = { Text("Catalogue") },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
                 actions = { TextButton(onClick = { viewModel.refresh() }) { Text("Refresh") } },
             )
@@ -84,11 +86,11 @@ fun AdminScreen(viewModel: AdminViewModel, onReview: (PendingSubmission) -> Unit
                     val superAdmin = viewModel.me?.superAdmin == true
                     if (superAdmin) {
                         SecondaryTabRow(selectedTabIndex = tab) {
-                            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Submissions") })
+                            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Automation") })
                             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Admins") })
                         }
                     }
-                    if (tab == 1 && superAdmin) AdminsTab(viewModel) else PendingTab(viewModel.pending, onReview)
+                    if (tab == 1 && superAdmin) AdminsTab(viewModel) else PendingTab(viewModel.bot, viewModel.pending, onReview)
                 }
             }
         }
@@ -96,14 +98,15 @@ fun AdminScreen(viewModel: AdminViewModel, onReview: (PendingSubmission) -> Unit
 }
 
 @Composable
-private fun PendingTab(pending: List<PendingSubmission>?, onReview: (PendingSubmission) -> Unit) {
+private fun PendingTab(bot: BotStatus?, pending: List<PendingSubmission>?, onReview: (PendingSubmission) -> Unit) {
     when {
         pending == null -> LoadingState()
-        pending.isEmpty() -> MessageState("No submissions waiting", "New submissions from users show up here.")
         else -> LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
+            item { BotCard(bot) }
             item {
                 Text(
-                    "${pending.size} waiting for review",
+                    if (pending.isEmpty()) "Nothing waiting. New submissions are checked automatically."
+                    else "${pending.size} waiting for the next automatic check. Tap one to review it yourself now.",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -123,9 +126,35 @@ private fun PendingTab(pending: List<PendingSubmission>?, onReview: (PendingSubm
                             Text("Submitted ${DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it))}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    Text("Review", color = MaterialTheme.colorScheme.primary)
+                    Text("Review now", color = MaterialTheme.colorScheme.primary)
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BotCard(bot: BotStatus?) {
+    Card(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Catalogue bot", style = MaterialTheme.typography.titleMedium)
+            if (bot?.lastRun == null) {
+                Text(
+                    "Not running yet. Add the FIREBASE_SERVICE_ACCOUNT secret to the GitHub repository to turn it on.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                Text(
+                    "Last run ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(bot.lastRun))}. Runs every six hours.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    "${bot.catalogueSize} fragrances. Last run: ${bot.published} published, ${bot.merged} merged into existing entries, ${bot.rejected} rejected, ${bot.corrected} corrections applied.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
     }

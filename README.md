@@ -78,6 +78,17 @@ Screenshot tests render the main screens with sample data. To save the images in
 ./gradlew testDebugUnitTest -Proborazzi.test.record=true
 ```
 
+## Catalogue automation
+
+The catalogue looks after itself. `tools/catalogue-bot` runs in GitHub Actions every six hours and whenever the rules or the starter catalogue change. Each run it:
+
+- publishes `firestore.rules` to Firebase,
+- adds any starter-catalogue fragrance the database is missing,
+- checks community submissions: complete ones are published, duplicates fill in missing details on the existing entry, and the rest are rejected with a reason,
+- applies corrections once two different users suggest the same value.
+
+It needs one repository secret, `FIREBASE_SERVICE_ACCOUNT`, holding the JSON key from Firebase console, Project settings, Service accounts, Generate new private key. The app also ships the starter catalogue inside the APK, so it has fragrances to show even before the bot first runs.
+
 ## Releases
 
 Pushing a tag such as `v1.0.0` runs the release workflow. It builds a signed APK and attaches it to a GitHub release, along with its SHA-256 checksum. The workflow reads the Firebase config and the signing key from repository secrets; see `.github/workflows/release.yml` for the list.
