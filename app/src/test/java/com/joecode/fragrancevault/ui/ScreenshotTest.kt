@@ -120,7 +120,7 @@ class ScreenshotTest {
         shot("detail") {
             DetailContent(
                 state = DetailState.Ready(fragrance = catalogue[2], saved = null, onShelf = false, onWishlist = false),
-                source = DetailSource.Catalogue, onAddShelf = {}, onAddWishlist = {}, onRemove = {},
+                source = DetailSource.Catalogue, onAddShelf = {}, onAddWishlist = {}, onRemove = {}, animate = false,
             )
         }
     }
@@ -131,7 +131,7 @@ class ScreenshotTest {
         shot("detail_on_shelf") {
             DetailContent(
                 state = DetailState.Ready(fragrance = catalogue[0], saved = shelf[0], onShelf = true, onWishlist = false),
-                source = DetailSource.Shelf, onAddShelf = {}, onAddWishlist = {}, onRemove = {},
+                source = DetailSource.Shelf, onAddShelf = {}, onAddWishlist = {}, onRemove = {}, animate = false,
             )
         }
     }
