@@ -199,7 +199,7 @@ fun ProfileContent(
         }
 
         if (isAdmin) {
-            Button(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth()) { Text("Open admin tools") }
+            Button(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth()) { Text("Open catalogue tools") }
         }
         OutlinedButton(
             onClick = onSignOut,

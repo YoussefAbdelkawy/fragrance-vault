@@ -173,7 +173,7 @@ fun MainShell(user: AppUser) {
                 val route = entry.toRoute<DetailRoute>()
                 val source = DetailSource.valueOf(route.source)
                 val vm = appViewModel(key = "detail-${route.source}-${route.id}") {
-                    DetailViewModel(user.uid, source, route.id, it.catalogRepository, it.libraryRepository)
+                    DetailViewModel(user.uid, source, route.id, it.catalogRepository, it.libraryRepository, it.moderationRepository, canSuggest = !user.isGuest)
                 }
                 DetailScreen(viewModel = vm, source = source, onBack = { nav.popBackStack() })
             }

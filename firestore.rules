@@ -22,7 +22,22 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
     match /fragrances_rejected/{id} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin() || (signedIn() && resource.data.submittedBy == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // Suggested fixes to catalogue entries. The catalogue bot applies a value
+    // once two different users suggest it.
+    match /corrections/{id} {
+      allow create: if signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.submittedBy == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.field is string
+        && request.resource.data.value is string
+        && request.resource.data.value.size() <= 120;
+      allow read: if isAdmin() || (signedIn() && resource.data.submittedBy == request.auth.uid);
+      allow update, delete: if isAdmin();
     }
 
     // Barcode links: anyone signed in can read and add a link, nobody overwrites one.
@@ -57,6 +72,10 @@ service cloud.firestore {
     }
 
     // Records who claimed ownership. Created once, never changed.
+    // Written only by the catalogue bot with a service account.
+    match /meta/bot {
+      allow read: if signedIn();
+    }
     match /meta/owner {
       allow read: if signedIn();
       // An existing super admin also closes the claim, which the app does the first time they open Admin.

@@ -6,6 +6,7 @@ import com.joecode.fragrancevault.data.BottleType
 import com.joecode.fragrancevault.data.CatalogRepository
 import com.joecode.fragrancevault.data.Fragrance
 import com.joecode.fragrancevault.data.LibraryRepository
+import com.joecode.fragrancevault.data.ModerationRepository
 import com.joecode.fragrancevault.data.Priority
 import com.joecode.fragrancevault.data.SavedFragrance
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -36,6 +37,8 @@ class DetailViewModel(
     private val id: String,
     private val catalog: CatalogRepository,
     private val library: LibraryRepository,
+    private val moderation: ModerationRepository? = null,
+    val canSuggest: Boolean = false,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<DetailState>(DetailState.Loading)
@@ -100,6 +103,20 @@ class DetailViewModel(
                 _closed.emit(Unit)
             } catch (e: Exception) {
                 _messages.emit("Couldn't remove it. Try again.")
+            }
+        }
+    }
+
+    fun suggestCorrection(field: String, value: String) {
+        val ready = _state.value as? DetailState.Ready ?: return
+        val repo = moderation ?: return
+        if (value.isBlank()) return
+        viewModelScope.launch {
+            try {
+                repo.suggestCorrection(uid, ready.fragrance.id, field, value)
+                _messages.emit("Thanks. It's applied once another collector suggests the same fix.")
+            } catch (e: Exception) {
+                _messages.emit("Couldn't send your suggestion. Try again.")
             }
         }
     }

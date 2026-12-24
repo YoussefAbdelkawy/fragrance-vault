@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.joecode.fragrancevault.data.AdminEntry
+import com.joecode.fragrancevault.data.BotStatus
 import com.joecode.fragrancevault.data.CatalogRepository
 import com.joecode.fragrancevault.data.ModerationRepository
 import com.joecode.fragrancevault.data.parseStarterCatalogue
@@ -34,6 +35,8 @@ class AdminViewModel(
         private set
     var failed by mutableStateOf(false)
         private set
+    var bot by mutableStateOf<BotStatus?>(null)
+        private set
 
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val messages = _messages.asSharedFlow()
@@ -45,6 +48,7 @@ class AdminViewModel(
             checked = true
             if (me != null) {
                 pending = moderation.pending()
+                bot = runCatching { moderation.botStatus() }.getOrNull()
                 if (me?.superAdmin == true) {
                     admins = moderation.admins()
                     runCatching { moderation.closeOwnerClaim(uid) }
