@@ -2,6 +2,7 @@
 // person moderating it. Run by .github/workflows/catalogue-bot.yml.
 //
 // Each run:
+//  0. Publishes firestore.rules.
 //  1. Adds any starter-catalogue fragrance the database is missing.
 //  2. Checks every pending community submission. Good ones are published,
 //     duplicates fill in missing details on the existing entry, and the rest
@@ -11,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { getSecurityRules } from 'firebase-admin/security-rules';
 import { checkSubmission, decideCorrections, dedupeKey, missingFields } from './checks.mjs';
 
 const DRY_RUN = process.env.DRY_RUN === 'true';
@@ -41,7 +43,20 @@ async function commitAll(writes) {
   }
 }
 
+// Publishes firestore.rules through the Rules API. Uses the same service
+// account as the rest of the bot, so no extra Google Cloud roles are needed.
+async function publishRules() {
+  if (DRY_RUN) return 'skipped (dry run)';
+  const source = readFileSync(new URL('../../firestore.rules', import.meta.url), 'utf8');
+  const current = await getSecurityRules().getFirestoreRuleset().catch(() => null);
+  if (current?.source?.[0]?.content === source) return 'unchanged';
+  await getSecurityRules().releaseFirestoreRulesetFromSource(source);
+  return 'published';
+}
+
 async function main() {
+  const rules = await publishRules();
+  console.log(`Firestore rules: ${rules}`);
   const summary = { seeded: 0, published: 0, merged: 0, rejected: 0, corrected: 0, correctionsRejected: 0 };
   const writes = [];
 
