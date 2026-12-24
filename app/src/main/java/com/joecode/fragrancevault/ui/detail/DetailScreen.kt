@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,9 +37,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.joecode.fragrancevault.data.Fragrance
@@ -127,26 +131,53 @@ fun DetailContent(
     onAddWishlist: () -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
+    animate: Boolean = true,
 ) {
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        Header(state.fragrance)
+        Header(state.fragrance, animate)
+        StatTiles(state.fragrance)
         Actions(state = state, source = source, onAddShelf = onAddShelf, onAddWishlist = onAddWishlist, onRemove = onRemove)
         Body(state.fragrance)
     }
 }
 
 @Composable
-private fun Header(f: Fragrance) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FragranceImage(f.imageUrl, Modifier.fillMaxWidth().height(260.dp), contentDescription = f.name)
+private fun Header(f: Fragrance, animate: Boolean) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        ScoreHero(f, animate = animate)
         Text(f.brand.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(f.name, style = MaterialTheme.typography.headlineMedium)
-        val facts = listOfNotNull(f.oilType, f.gender?.capitalized(), f.year, f.price?.let(::formatPrice))
+        Text(f.name, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        val facts = listOfNotNull(f.oilType, f.gender?.capitalized())
         if (facts.isNotEmpty()) {
             Text(facts.joinToString("  ·  "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** Key numbers in a row of tiles under the hero. */
+@Composable
+private fun StatTiles(f: Fragrance) {
+    val tiles = listOfNotNull(
+        f.longevity?.let { "Longevity" to it.capitalized() },
+        f.sillage?.let { "Sillage" to it.capitalized() },
+        f.price?.let { "Price" to formatPrice(it) },
+        f.year?.let { "Released" to it },
+    )
+    if (tiles.isEmpty()) return
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        tiles.forEach { (label, value) ->
+            Column(
+                Modifier.weight(1f).fillMaxHeight().clip(MaterialTheme.shapes.medium)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(vertical = 12.dp, horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            ) {
+                Text(value, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, maxLines = 2)
+                Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }
@@ -195,14 +226,6 @@ private fun Body(f: Fragrance) {
             NoteLayer("Base", f.notes.base)
         }
     }
-    if (f.longevity != null || f.sillage != null) {
-        Section("Performance") {
-            Row(Modifier.fillMaxWidth()) {
-                Fact("Longevity", f.longevity?.capitalized() ?: "Unknown", Modifier.weight(1f))
-                Fact("Sillage", f.sillage?.capitalized() ?: "Unknown", Modifier.weight(1f))
-            }
-        }
-    }
     val seasons = f.seasonRanking.mapNotNull { r -> seasonGroup(r.name)?.let { it to r.score } }
         .groupBy({ it.first }, { it.second }).mapValues { it.value.sum() }
     if (seasons.isNotEmpty()) {
@@ -248,13 +271,5 @@ private fun NoteLayer(label: String, notes: List<String>) {
     Row(Modifier.fillMaxWidth()) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.25f))
         Text(notes.joinToString(", "), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(0.75f))
-    }
-}
-
-@Composable
-private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(value, style = MaterialTheme.typography.titleMedium)
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
